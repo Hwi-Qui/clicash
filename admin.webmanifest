@@ -1,0 +1,64 @@
+{
+  "id": "./admin.html",
+  "name": "Clicash Admin",
+  "short_name": "Admin Clicash",
+  "description": "Console d'administration Clicash — Gestion utilisateurs, paiements, retraits, valeur crypto, appareils, objectifs et support.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./admin.html",
+  "scope": "./admin.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0F17",
+  "theme_color": "#0F172A",
+  "categories": [
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Retraits",
+      "short_name": "Retraits",
+      "url": "./admin.html#/withdraws",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Paiements",
+      "short_name": "Paiements",
+      "url": "./admin.html#/payments",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Appareils & Multi-comptes",
+      "short_name": "Appareils",
+      "url": "./admin.html#/devices",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Support Client",
+      "short_name": "Support",
+      "url": "./admin.html#/support",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
