@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "Clicash",
   "short_name": "Clicash",
-  "description": "Marketplace électronique, crédits CLI et suivi des commandes Clicash.",
+  "description": "Minage Crypto, Roue de la Fortune, Coffres Mystères et portefeuille FCFA Clicash.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -12,8 +12,8 @@
   "background_color": "#F3F4F6",
   "theme_color": "#16A34A",
   "categories": [
-    "shopping",
-    "finance"
+    "finance",
+    "games"
   ],
   "icons": [
     {
@@ -37,9 +37,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Marketplace",
-      "short_name": "Boutique",
-      "url": "./index.html#/market",
+      "name": "La Crypte (Minage)",
+      "short_name": "Miner",
+      "url": "./index.html#/crypto",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -49,9 +49,9 @@
       ]
     },
     {
-      "name": "Mon inventaire",
-      "short_name": "Inventaire",
-      "url": "./index.html#/inventory",
+      "name": "Roue de la Fortune",
+      "short_name": "Roue",
+      "url": "./index.html#/wheel",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "Retrait / dépôt",
+      "name": "Portefeuille & Retrait",
       "short_name": "Portefeuille",
       "url": "./index.html#/withdraw",
       "icons": [
