@@ -177,6 +177,31 @@ textarea.input{resize:vertical;min-height:74px}
 .bnav-item svg{width:21px;height:21px}
 .bnav-item.active{color:var(--blue);background:var(--blue-bg)}
 
+/* Boutons Flottants Mobiles (haut-droit au-dessus de la navbar : Coffres au-dessus de la Roue) */
+.fab-mobile-stack{position:fixed;bottom:92px;right:14px;z-index:52;display:flex;flex-direction:column;align-items:center;gap:12px}
+.wheel-fab-wrap,.chest-fab-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wheel-fab-wrap{animation:wheelFloat 3s ease-in-out infinite}
+.chest-fab-wrap{animation:wheelFloat 3.3s ease-in-out .4s infinite}
+.wheel-fab{position:relative;width:58px;height:58px;border-radius:50%;border:2.5px solid #FDE047;padding:0;cursor:pointer;background:conic-gradient(#F59E0B 0 36deg,#334155 36deg 72deg,#0284C7 72deg 108deg,#16A34A 108deg 144deg,#1E293B 144deg 180deg,#6366F1 180deg 216deg,#9333EA 216deg 252deg,#DC2626 252deg 288deg,#D97706 288deg 324deg,#475569 324deg 360deg);box-shadow:0 10px 26px -4px rgba(217,119,6,.55),0 0 0 3px rgba(251,191,36,.28);display:flex;align-items:center;justify-content:center;transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.wheel-fab-disc{position:absolute;inset:0;border-radius:50%;background:inherit;animation:wheelSpinSlow 7s linear infinite;pointer-events:none}
+.wheel-fab-core{position:relative;z-index:2;width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#FFFBEB,#FDE68A);color:#B45309;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.32)}
+.wheel-fab-core svg{width:15px;height:15px}
+.wheel-fab:hover{transform:scale(1.08);box-shadow:0 14px 30px -4px rgba(245,158,11,.72),0 0 0 5px rgba(251,191,36,.38)}
+.wheel-fab:active,.wheel-fab.pop{transform:scale(.86)}
+.wheel-fab.pop .wheel-fab-disc{animation:wheelSpinFast .45s cubic-bezier(.2,.8,.3,1) 1}
+.chest-fab{position:relative;width:54px;height:54px;border-radius:18px;border:2px solid #FDE047;padding:0;cursor:pointer;background:radial-gradient(circle at 30% 25%,#4A320A,#1A1205 75%);color:#FDE047;box-shadow:0 10px 24px -4px rgba(217,119,6,.6),0 0 0 3px rgba(251,191,36,.24);display:flex;align-items:center;justify-content:center;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.chest-fab svg{width:24px;height:24px;filter:drop-shadow(0 2px 6px rgba(251,191,36,.55))}
+.chest-fab:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 14px 28px -4px rgba(245,158,11,.8),0 0 0 5px rgba(251,191,36,.35)}
+.chest-fab:active,.chest-fab.pop{transform:scale(.86) rotate(-6deg)}
+.wheel-fab-tag{position:absolute;top:-7px;right:-6px;z-index:3;background:linear-gradient(135deg,#EF4444,#F97316);color:#fff;font-family:'Manrope',sans-serif;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;border:1.5px solid #fff;box-shadow:0 3px 8px rgba(239,68,68,.45);white-space:nowrap;animation:pulseBadge 1.8s ease-in-out infinite}
+.chest-fab-tag{background:linear-gradient(135deg,#B45309,#F59E0B,#FDE047);color:#1E1302;border-color:#FEF3C7;box-shadow:0 3px 8px rgba(245,158,11,.5)}
+.wheel-fab-lbl{font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;background:var(--surface);color:var(--navy);padding:2px 8px;border-radius:999px;border:1px solid var(--line2);box-shadow:var(--sh-xs);white-space:nowrap}
+@keyframes wheelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wheelSpinSlow{to{transform:rotate(360deg)}}
+@keyframes wheelSpinFast{from{transform:rotate(0deg)}to{transform:rotate(720deg)}}
+@keyframes pulseBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(min-width:1024px){.fab-mobile-stack{display:none}}
+
 /* Desktop */
 @media(min-width:1024px){
   .bottomnav{display:none}
@@ -764,21 +789,40 @@ h1,h2,h3,h4{overflow-wrap:break-word}
 .wd-un-steps small{display:block;font-size:12px;opacity:.82;margin-top:2px}
 
 /* --- VOS OBJECTIFS À ATTEINDRE --- */
-.ob-list{padding:6px 20px}
-.ob{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line2)}
-.ob:last-child{border-bottom:none}
-.ob-ico{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--track);color:var(--muted);margin-top:2px}
-.ob-ico svg{width:18px;height:18px}
-.ob-now .ob-ico{background:var(--amber-bg);color:var(--amber)}
-.ob-done .ob-ico{background:#12B886;color:#fff;box-shadow:0 0 0 5px rgba(18,184,134,.16)}
+.ob-list{padding:18px 20px;border-radius:18px}
+.ob-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ob-summary b{font-size:14px;color:var(--navy)}
+.ob-sum-bar{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.ob-sum-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#22C55E);border-radius:99px;transition:width .4s ease}
+.ob-grid{display:flex;flex-direction:column;gap:10px}
+.ob{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:14px;background:var(--tint);border:1px solid var(--line2);transition:border-color .15s}
+.ob-done{background:var(--green-bg);border-color:rgba(22,163,74,.25)}
+.ob-ico{width:36px;height:36px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--muted);border:1px solid var(--bd)}
+.ob-ico svg{width:17px;height:17px}
+.ob-now .ob-ico{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+.ob-done .ob-ico{background:var(--green);color:#fff;border-color:transparent}
 .ob-main{flex:1;min-width:0}
-.ob-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.ob-t{font-weight:800;font-size:14.5px;min-width:0;overflow-wrap:anywhere}
-.ob-d{font-size:13px;color:var(--gray);margin-top:3px}
-.ob .progress{height:9px;margin-top:11px}
-.ob-done .progress i{background:linear-gradient(90deg,#12B886,#2BD9A5)}
-.ob-n{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--gray);font-weight:600;margin-top:6px}
+.ob-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ob-t{font-weight:800;font-size:13.5px;min-width:0;overflow-wrap:anywhere;color:var(--navy)}
+.ob-done .ob-t{color:var(--green)}
+.ob .progress{height:7px;margin:7px 0 5px}
+.ob-done .progress i{background:linear-gradient(90deg,#12B886,#22C55E)}
+.ob-n{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px;color:var(--gray);font-weight:600}
 .ob-n b{font-family:'Manrope',sans-serif;color:var(--navy)}
+.ob-act{flex:none}
+@media(max-width:520px){
+  .ob-list{padding:16px 14px}
+  .ob{flex-wrap:wrap;gap:10px;padding:11px 12px}
+  .ob-act{width:100%;display:flex;justify-content:flex-end}
+}
+
+/* --- Sélecteur fusionné Retrait / Dépôt --- */
+.wd-op-card{max-width:640px;margin:0 auto}
+.wd-op-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;background:var(--surface);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--sh-xs);margin-bottom:14px}
+.wd-op-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border:none;border-radius:12px;background:transparent;color:var(--gray);font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .18s}
+.wd-op-btn svg{width:17px;height:17px}
+.wd-op-btn:hover{color:var(--navy);background:var(--tint)}
+.wd-op-btn.active{background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;box-shadow:0 8px 18px -6px rgba(22,163,74,.45)}
 
 /* --- FÉLICITATIONS --- */
 .wd-ok{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-radius:26px;padding:26px;color:#fff;position:relative;overflow:hidden;
@@ -1002,12 +1046,11 @@ html[data-theme="dark"] .tb-logo{background:transparent}
 @media(max-width:340px){.ref-pill span{display:none}.ref-pill{padding:0 12px}}
 
 /* ---------- Portefeuille : actions sous la carte ---------- */
-.wl-actions{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:460px;width:100%}
+.wl-actions{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:460px;width:100%}
 .wl-actions .btn{width:100%;min-width:0;padding:10px 6px;font-size:12.5px;justify-content:center;text-align:center;border-radius:12px;gap:6px;white-space:nowrap}
 .wl-actions .btn svg{width:15px;height:15px;flex:none}
 @media(max-width:540px){
   .wl-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wl-actions .wl-btn-hide{grid-column:1 / -1}
 }
 /* ---------- Installer l'application ---------- */
 .pwa-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;background:linear-gradient(120deg,var(--surface),var(--tint2));border-color:var(--bd)}
@@ -1172,23 +1215,31 @@ html[data-theme="dark"] .live-stream-txt,html[data-theme="dark"] .live-stream-tx
 .grade-badge-platine{background:linear-gradient(135deg,#06B6D4,#0E7490);color:#fff}
 .grade-badge-diamant{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;box-shadow:0 0 12px rgba(139,92,246,.5)}
 
-.rf-recur-card{border:2px solid #16A34A;background:linear-gradient(135deg,#F0FDF4 0%,#DCFCE7 100%);padding:20px;border-radius:18px;margin-bottom:16px;box-shadow:var(--sh)}
-html[data-theme="dark"] .rf-recur-card{background:linear-gradient(135deg,#062C1E 0%,#0F3D22 100%);border-color:#22C55E}
-.rf-recur-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.rf-recur-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:var(--navy)}
-html[data-theme="dark"] .rf-recur-title{color:#fff}
-.rf-recur-title svg{width:22px;height:22px;color:var(--green)}
-.rf-recur-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.rf-recur-tile{background:var(--surface);border:1px solid var(--bd);padding:12px 14px;border-radius:14px}
-.rf-recur-tile small{display:block;font-size:11.5px;color:var(--gray);font-weight:600}
-.rf-recur-tile b{display:block;font-size:18px;font-family:'Manrope',sans-serif;font-weight:800;color:var(--navy);margin-top:2px}
-html[data-theme="dark"] .rf-recur-tile b{color:#fff}
-.rf-recur-tile .v-green{color:var(--green)}
+.rf-hero-card{position:relative;overflow:hidden;border-radius:22px;padding:24px;color:#fff;background:linear-gradient(130deg,#0F3D22 0%,#16A34A 62%,#22C55E 135%);box-shadow:0 24px 48px -20px rgba(22,163,74,.55);margin-bottom:18px}
+.rf-hero-card::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.09);top:-95px;right:-70px;pointer-events:none}
+.rf-hero-card::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(34,197,94,.22);bottom:-75px;left:34%;pointer-events:none}
+.rf-hero-card>*{position:relative;z-index:1}
+.rf-hero-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;color:#fff}
+.rf-hero-badge svg{width:14px;height:14px}
+.rf-hero-title{font-size:clamp(20px,3.6vw,26px);font-weight:800;letter-spacing:-.4px;line-height:1.2;margin:14px 0 6px;color:#fff}
+.rf-hero-desc{font-size:13.5px;color:rgba(255,255,255,.92);line-height:1.45;max-width:560px;margin:0 0 18px}
 
-.rf-grade-progress-wrap{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:16px 0}
-.rf-gp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:700}
-.rf-gp-bar{height:10px;background:var(--line2);border-radius:99px;overflow:hidden;position:relative}
-.rf-gp-fill{height:100%;background:linear-gradient(90deg,var(--green),#22C55E);border-radius:99px;transition:width .4s ease}
+/* ---------- Bloc Grade intégré (inspiré de .rf-code) ---------- */
+.rf-grade-showcase{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:16px;backdrop-filter:blur(6px)}
+.rf-grade-main{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.rf-grade-left{display:flex;align-items:center;gap:13px;min-width:0}
+.rf-grade-avatar{width:48px;height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.45);box-shadow:0 6px 16px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.rf-grade-avatar svg{width:23px;height:23px}
+.rf-grade-info{min-width:0}
+.rf-grade-info .lab{font-size:11px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.6px}
+.rf-grade-name{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(18px,3.2vw,22px);color:#fff;margin:1px 0 2px;line-height:1.2}
+.rf-grade-meta{font-size:12.5px;color:rgba(255,255,255,.9)}
+.rf-grade-perk{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);font-size:12px;font-weight:800;color:#fff;white-space:nowrap}
+.rf-gp-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;gap:10px;flex-wrap:wrap;margin-bottom:7px;color:rgba(255,255,255,.94)}
+.rf-gp-bar{height:8px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.rf-gp-fill{height:100%;background:#fff;border-radius:99px;transition:width .4s ease}
+.rf-grade-next-tip{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.88);margin-top:8px}
+.rf-grade-next-tip svg{width:14px;height:14px;flex:none}
 
 .rf-share-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 .rf-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;font-weight:700;font-size:13px;border:none;cursor:pointer;color:#fff;transition:transform .15s}
@@ -1198,35 +1249,58 @@ html[data-theme="dark"] .rf-recur-tile b{color:#fff}
 .rf-btn-fb{background:#1877F2}
 .rf-btn-cp{background:var(--navy)}
 
-.rf-grades-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.rf-grade-card{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--bd);position:relative;display:flex;flex-direction:column;gap:6px}
-.rf-grade-card.active{border-color:var(--green);box-shadow:0 0 0 2px rgba(22,163,74,.3)}
-.rf-grade-card-head{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px}
-.rf-grade-card small{font-size:11.5px;color:var(--gray)}
-.rf-grade-card b{font-size:12.5px;color:var(--navy)}
-html[data-theme="dark"] .rf-grade-card b{color:#fff}
-.rf-grade-card .bonus-tag{font-size:11px;font-weight:800;color:var(--green);background:var(--green-bg);padding:2px 8px;border-radius:999px;display:inline-block;width:fit-content}
+/* ---------- Les 6 Grades (Un seul cadre, 2 colonnes) ---------- */
+.rf-grades-box{padding:16px;border-radius:20px}
+.rf-grades-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rf-grade-row{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:14px;background:var(--tint);border:1px solid var(--line2);transition:border-color .15s}
+.rf-grade-row.active{background:var(--green-bg);border-color:var(--green)}
+.rf-grade-row-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.rf-grade-row-ico svg{width:18px;height:18px}
+.rf-grade-row-main{flex:1;min-width:0}
+.rf-grade-row-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rf-grade-row-top b{font-size:13.5px;font-weight:800;color:var(--navy)}
+.rf-grade-row-main small{display:block;font-size:11.5px;color:var(--gray);margin-top:2px}
+.rf-grade-rate{font-size:11px;font-weight:800;color:var(--green);background:var(--green-bg);padding:4px 9px;border-radius:999px;white-space:nowrap;flex:none;border:1px solid rgba(22,163,74,.2)}
+.rf-grade-row.active .rf-grade-rate{background:var(--green);color:#fff;border-color:transparent}
+@media(max-width:620px){.rf-grades-2col{grid-template-columns:1fr}}
 
-.rf-calc-box{background:var(--surface);border:1px solid var(--bd);border-radius:18px;padding:20px;margin:18px 0}
-.rf-calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
-.rf-calc-res{background:var(--tint);border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rf-steps-card{padding:20px;border-radius:18px}
+.rf-steps-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.rf-steps-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;color:var(--navy)}
+.rf-steps-title svg{width:18px;height:18px;color:var(--blue)}
+.rf-steps-prog{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.rf-steps-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#22C55E);border-radius:99px;transition:width .35s ease}
+.rf-step-list{display:flex;flex-direction:column;gap:8px}
+.rf-step-row{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;background:var(--tint);border:1px solid var(--line2);transition:border-color .15s}
+.rf-step-row.done{background:var(--green-bg);border-color:rgba(22,163,74,.25)}
+.rf-step-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface);color:var(--gray);border:1px solid var(--bd)}
+.rf-step-row.done .rf-step-ico{background:var(--green);color:#fff;border-color:transparent}
+.rf-step-ico svg{width:16px;height:16px}
+.rf-step-label{flex:1;min-width:0;font-weight:700;font-size:13.5px;color:var(--navy)}
+.rf-step-row.done .rf-step-label{color:var(--green)}
+.rf-step-act{flex:none}
+@media(max-width:480px){
+  .rf-steps-card{padding:16px 14px}
+  .rf-step-row{padding:10px 11px;gap:10px}
+  .rf-step-label{font-size:13px}
+}
 
 @media(max-width:768px){
   .miner-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .miner-card-bar{flex-direction:column;align-items:stretch}
   .miner-quick-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
   .miner-quick-btns .btn{width:100%;justify-content:center}
-  .rf-recur-grid{grid-template-columns:1fr}
   .rf-share-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rf-grades-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rf-calc-grid{grid-template-columns:1fr}
 }
 @media(max-width:480px){
   .miner-card{padding:18px 14px;border-radius:18px}
   .miner-name-row h3{font-size:17.5px}
   .mstat-tile{padding:10px 12px}
   .mstat-data b{font-size:15px}
-  .rf-grades-grid{grid-template-columns:1fr}
+  .rf-hero-card{padding:20px 16px;border-radius:18px}
+  .rf-hero-title{font-size:20px}
+  .rf-grade-showcase{padding:14px}
+  .rf-grades-box{padding:12px}
 }
 
 /* ---------- CLASSEMENT DES MEILLEURS MINEURS ---------- */
@@ -1271,66 +1345,201 @@ html[data-theme="dark"] .urb-info b{color:#fff}
 html[data-theme="dark"] .pool-stat-tile b{color:#fff}
 .pool-stat-tile span{display:block;font-size:11px;color:var(--muted)}
 
-.daily-quests-card{padding:20px}
-.quest-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
-.quest-item:last-child{border-bottom:none}
-.quest-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.daily-quests-card{padding:20px;border-radius:20px}
+.quests-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+@media(max-width:780px){.quests-grid{grid-template-columns:1fr}}
+.quest-card{display:flex;flex-direction:column;gap:10px;padding:15px;border-radius:16px;background:var(--tint);border:1px solid var(--line2);transition:border-color .15s,transform .15s}
+.quest-card.done{background:var(--green-bg);border-color:rgba(22,163,74,.25)}
+.quest-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.quest-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
 .quest-ico svg{width:18px;height:18px}
-.quest-main{flex:1;min-width:0}
-.quest-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
-.quest-main small{font-size:11.5px;color:var(--gray)}
-.quest-main small b{color:var(--green)}
+.quest-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;color:var(--navy);line-height:1.25}
+.quest-reward{font-size:12px;font-weight:700;color:var(--green)}
+.quest-card .progress{height:7px;margin:2px 0 4px}
+.quest-card .btn{margin-top:auto}
 
-/* ---------- PAGE CONVERTIR ---------- */
-.conv-page-wrap{max-width:960px;margin:0 auto}
-.conv-rate-hero{padding:22px;background:linear-gradient(135deg,#064E3B 0%,#065F46 50%,#047857 100%);color:#fff;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;border:1px solid rgba(255,255,255,.15);box-shadow:0 14px 30px -10px rgba(6,78,59,.5)}
-.crh-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.15);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
-.crh-badge svg{width:13px;height:13px}
-.crh-title{font-size:clamp(20px,3.5vw,28px);font-weight:800;font-family:'Manrope',sans-serif;margin:8px 0 4px}
-.crh-title b{color:#FDE68A}
-.crh-main p{font-size:13px;color:#D1FAE5;margin:0;max-width:560px}
-.crh-tag{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.2);font-size:13px;font-weight:800;flex:none}
-.crh-tag svg{width:16px;height:16px}
+/* ---------- PAGE CONVERTIR (Moderne & Épurée) ---------- */
+.conv-page-wrap{max-width:760px;margin:0 auto}
+.conv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.conv-head-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.conv-head h2{font-size:21px;font-weight:800;display:flex;align-items:center;gap:9px;margin:0}
+.conv-head h2 svg{width:21px;height:21px;color:var(--blue)}
+.conv-rate-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--green-bg);color:var(--green);font-size:12px;font-weight:800;border:1px solid rgba(22,163,74,.22)}
+.conv-rate-pill svg{width:14px;height:14px}
 
-.conv-bal-tile{padding:16px 18px;display:flex;align-items:center;gap:14px}
-.cbt-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
-.cbt-ico svg{width:22px;height:22px}
-.cbt-info small{display:block;font-size:12px;color:var(--gray);font-weight:600}
-.cbt-info b{display:block;font-size:22px;font-family:'Manrope',sans-serif;font-weight:800;color:var(--navy);margin:2px 0}
-html[data-theme="dark"] .cbt-info b{color:#fff}
-.cbt-info span{display:block;font-size:11.5px;color:var(--muted)}
+.conv-swap-card{padding:22px;border-radius:22px}
+.conv-bal-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.conv-bal-pill{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;background:var(--tint);border:1px solid var(--line2)}
+.conv-bal-pill .ico{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.conv-bal-pill .ico svg{width:18px;height:18px}
+.conv-bal-pill small{display:block;font-size:11px;color:var(--gray);font-weight:600}
+.conv-bal-pill b{display:block;font-size:15.5px;font-family:'Manrope',sans-serif;font-weight:800;color:var(--navy)}
 
-.conv-layout-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
-@media(max-width:880px){.conv-layout-grid{grid-template-columns:minmax(0,1fr)}}
-.conv-form-card{padding:22px}
-.conv-quick-row{display:flex;align-items:center;gap:8px;margin:14px 0 16px;flex-wrap:wrap}
-.conv-quick-label{font-size:12px;color:var(--gray);font-weight:600}
-.conv-fields{display:flex;flex-direction:column;gap:10px}
-.conv-input-wrap{position:relative}
-.conv-input-wrap .input{padding-right:90px;font-size:17px;font-weight:700;font-family:'Manrope',sans-serif}
-.conv-input-unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:var(--gray);display:inline-flex;align-items:center;gap:5px;pointer-events:none}
-.conv-input-unit svg{width:14px;height:14px}
-.conv-divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0}
-.conv-div-line{flex:1;height:1px;background:var(--line2)}
-.conv-div-circle{width:28px;height:28px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--gray);border:1px solid var(--bd)}
-.conv-div-circle svg{width:14px;height:14px}
-.conv-cap-wrap{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--tint);border:1px solid var(--bd)}
-.conv-hint-box{margin-top:10px;padding:9px 12px;border-radius:12px;font-size:12.5px;display:none;align-items:center;gap:7px}
-.conv-hint-box.ok{display:flex;background:var(--green-bg);color:var(--green);border:1px solid var(--bd)}
-.conv-hint-box.bad{display:flex;background:var(--red-bg);color:var(--red);border:1px solid #F3C6BD}
-.conv-faq-card{padding:18px}
-.conv-faq-item{padding:10px 0;border-bottom:1px solid var(--line2)}
-.conv-faq-item:last-child{border-bottom:none}
-.conv-faq-item b{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--navy)}
-html[data-theme="dark"] .conv-faq-item b{color:#fff}
-.conv-faq-item b svg{width:14px;height:14px;color:var(--green)}
-.conv-faq-item p{font-size:12px;color:var(--gray);margin:4px 0 0;line-height:1.45}
+.conv-boxes{position:relative;display:flex;flex-direction:column;gap:8px}
+.conv-box{background:var(--tint);border:1.5px solid var(--bd);border-radius:18px;padding:14px 16px;transition:border-color .18s,box-shadow .18s}
+.conv-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,163,74,.12);background:var(--surface)}
+.conv-box-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.conv-box-top label{font-size:12px;font-weight:700;color:var(--gray);margin:0}
+.conv-pct-row{display:flex;gap:5px}
+.conv-pct-chip{border:1px solid var(--bd);background:var(--surface);color:var(--text2);font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer;transition:.15s}
+.conv-pct-chip:hover,.conv-pct-chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.conv-box-row{display:flex;align-items:center;gap:10px}
+.conv-box-row input{flex:1;min-width:0;border:none;background:transparent;font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(22px,4.5vw,28px);color:var(--navy);outline:none;padding:2px 0}
+.conv-box-row input::placeholder{color:var(--muted);opacity:.6}
+.conv-unit-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--bd);font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:var(--navy);flex:none}
+.conv-unit-pill svg{width:15px;height:15px}
+.conv-swap-arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--surface);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;color:var(--blue);box-shadow:var(--sh-md);z-index:2;pointer-events:none}
+.conv-swap-arrow svg{width:17px;height:17px}
+
+.conv-cap-wrap{margin-top:14px;padding:11px 14px;border-radius:14px;background:var(--tint);border:1px solid var(--line2)}
+.conv-hint-box{margin-top:12px;padding:10px 13px;border-radius:13px;font-size:12.5px;font-weight:600;display:none;align-items:center;gap:8px}
+.conv-hint-box svg{width:16px;height:16px;flex:none}
+.conv-hint-box.ok{display:flex;background:var(--green-bg);color:var(--green);border:1px solid rgba(22,163,74,.25)}
+.conv-hint-box.bad{display:flex;background:var(--red-bg);color:var(--red);border:1px solid var(--bd-red,#F3C6BD)}
+.conv-hist-card{margin-top:16px;padding:18px 20px;border-radius:20px}
+@media(max-width:520px){
+  .conv-swap-card{padding:16px 14px;border-radius:18px}
+  .conv-bal-strip{grid-template-columns:1fr;gap:8px}
+  .conv-box{padding:12px 13px}
+}
+
+/* ---------- Carte Profil Accueil : Bouton Golden Pass Mineur Pro ---------- */
+.miner-vip-cta{margin:-8px 0 20px;padding:14px 18px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;cursor:pointer;position:relative;z-index:2;transition:transform .18s,box-shadow .18s}
+.miner-vip-cta-l{display:flex;align-items:center;gap:11px;min-width:0}
+.miner-vip-ico{width:36px;height:36px;border-radius:11px;background:rgba(30,19,2,.14);border:1px solid rgba(30,19,2,.2);display:flex;align-items:center;justify-content:center;flex:none;color:#1E1302}
+.miner-vip-ico svg{width:19px;height:19px}
+.miner-vip-cta-title{font-family:'Manrope',sans-serif;font-weight:900;font-size:14px;color:#1E1302;line-height:1.2}
+.miner-vip-cta-sub{font-size:11.5px;font-weight:700;color:rgba(30,19,2,.78);margin-top:1px}
+.miner-vip-cta-r{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;background:rgba(30,19,2,.14);padding:5px 10px;border-radius:999px;color:#1E1302;white-space:nowrap;flex:none}
+.miner-vip-cta-r svg{width:14px;height:14px}
+
+/* ---------- Roue de la Fortune 3D, Coffres Mystères Golden, Pass VIP & Express ---------- */
+@keyframes pointerTick{0%,100%{transform:translateX(-50%) rotate(0deg)}35%{transform:translateX(-50%) rotate(-16deg)}70%{transform:translateX(-50%) rotate(8deg)}}
+@keyframes bulbPulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.18);box-shadow:0 0 10px #FDE047}}
+@keyframes chestBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes chestWobble{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-8deg) scale(1.04)}30%{transform:rotate(8deg) scale(1.06)}45%{transform:rotate(-10deg) scale(1.08)}60%{transform:rotate(10deg) scale(1.08)}75%{transform:rotate(-6deg) scale(1.04)}90%{transform:rotate(4deg) scale(1.02)}}
+@keyframes chestRaysSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes lootPop{0%{opacity:0;transform:scale(.68) translateY(18px)}70%{transform:scale(1.05) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes stageShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.wheel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+@media(max-width:880px){.wheel-grid{grid-template-columns:1fr}}
+.wheel-stage3d{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 18px 26px;border-radius:24px;background:radial-gradient(circle at 50% 18%,rgba(251,191,36,.22),transparent 58%),linear-gradient(155deg,#0B1F13 0%,#122A1A 52%,#1D1606 100%);border:1.5px solid rgba(251,191,36,.42);color:#FEF3C7;box-shadow:0 22px 46px -18px rgba(15,23,42,.6)}
+.wheel-stage3d.lose-shake{animation:stageShake .45s ease-in-out}
+.wheel-3d-pedestal{position:relative;perspective:900px;width:min(330px,82vw);aspect-ratio:1;margin:14px auto 22px;display:flex;align-items:center;justify-content:center}
+.wheel-3d-shadow{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:74%;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.62),transparent 72%);pointer-events:none}
+.wheel-bezel3d{position:relative;width:100%;height:100%;border-radius:50%;padding:14px;background:conic-gradient(from 40deg,#B45309,#FDE047,#D97706,#FCD34D,#92400E,#FBBF24,#B45309);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 2px rgba(254,243,199,.5),inset 0 4px 10px rgba(255,255,255,.55),inset 0 -8px 16px rgba(120,53,15,.8)}
+.wheel-bulbs{position:absolute;inset:0;pointer-events:none;z-index:2}
+.wheel-bulb-arm{position:absolute;inset:0;pointer-events:none}
+.wheel-bulb{position:absolute;top:4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#FEF08A;box-shadow:0 0 6px rgba(253,224,71,.85)}
+.wheel-stage3d.spinning .wheel-bulb-arm:nth-child(odd) .wheel-bulb{animation:bulbPulse .35s ease-in-out infinite}
+.wheel-stage3d.spinning .wheel-bulb-arm:nth-child(even) .wheel-bulb{animation:bulbPulse .35s ease-in-out .17s infinite}
+.wheel-pointer3d{position:absolute;top:-15px;left:50%;transform:translateX(-50%);transform-origin:50% 6px;z-index:6;width:36px;height:44px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));pointer-events:none}
+.wheel-stage3d.spinning .wheel-pointer3d{animation:pointerTick .16s linear infinite}
+.wheel-inner-disk{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 24px rgba(0,0,0,.65),0 0 0 3px #1E1302}
+.wheel-canvas{width:100%;height:100%;display:block;border-radius:50%;transition:transform 4.9s cubic-bezier(.08,.88,.14,1)}
+.wheel-gloss{position:absolute;inset:0;border-radius:50%;background:linear-gradient(155deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 36%,transparent 52%,rgba(0,0,0,.22) 100%);pointer-events:none;z-index:3}
+.wheel-hub3d{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#FEF3C7,#F59E0B 52%,#78350F 100%);border:3px solid #FEF3C7;color:#1E1302;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 2px 6px rgba(255,255,255,.7);z-index:4;pointer-events:none}
+.wheel-hub3d svg{width:22px;height:22px}
+.wheel-btns{display:flex;gap:10px;width:100%;max-width:360px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.wheel-lots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:400px){.wheel-lots{grid-template-columns:1fr}}
+.wheel-lot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;background:var(--tint);border:1px solid var(--line2);font-size:12.5px;font-weight:700}
+.wheel-lot-dot{width:10px;height:10px;border-radius:50%;flex:none}
+
+/* Coffres Mystères Golden Showcase */
+.chests-hero{padding:22px 20px;border-radius:22px;background:radial-gradient(circle at 90% 10%,rgba(251,191,36,.24),transparent 52%),linear-gradient(145deg,#181206 0%,#2D210A 55%,#140E04 100%);border:1.5px solid rgba(251,191,36,.52);color:#FEF3C7;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;box-shadow:0 18px 36px -18px rgba(180,83,9,.5)}
+.chests-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:980px){.chests-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.chests-grid{grid-template-columns:1fr}}
+.chest-showcase{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:14px;border:1.5px solid rgba(217,119,6,.3);background:linear-gradient(160deg,#FFFFFF 0%,#FFFBEB 100%);box-shadow:0 12px 30px -18px rgba(180,83,9,.28)}
+.chest-showcase.tier-gold{background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 62%),linear-gradient(155deg,#1C1507 0%,#2E220B 60%,#161005 100%);border-color:rgba(251,191,36,.65);color:#FEF3C7;box-shadow:0 18px 40px -16px rgba(217,119,6,.55)}
+.chest-showcase.tier-diamant{background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.22),transparent 62%),linear-gradient(155deg,#0B1424 0%,#16243D 55%,#0C1628 100%);border-color:rgba(125,211,252,.55);color:#E0F2FE;box-shadow:0 18px 40px -16px rgba(14,165,233,.45)}
+.chest-visual-box{position:relative;height:132px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:rgba(245,158,11,.08);overflow:hidden}
+.chest-showcase.tier-gold .chest-visual-box{background:rgba(251,191,36,.08)}
+.chest-showcase.tier-diamant .chest-visual-box{background:rgba(56,189,248,.09)}
+.chest-svg-float{width:118px;height:106px;animation:chestBob 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 16px rgba(0,0,0,.28))}
+.chest-odds{display:grid;grid-template-columns:1fr;gap:6px}
+.chest-odd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700;background:rgba(254,243,199,.5);border:1px solid rgba(217,119,6,.18);color:#78350F}
+.chest-showcase.tier-gold .chest-odd{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.25);color:#FEF3C7}
+.chest-showcase.tier-diamant .chest-odd{background:rgba(56,189,248,.12);border-color:rgba(125,211,252,.25);color:#E0F2FE}
+
+/* Animation d'ouverture réelle du coffre (modale) */
+.chest-anim-stage{position:relative;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0;overflow:hidden}
+.chest-rays{position:absolute;top:44%;left:50%;width:240px;height:240px;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,rgba(253,224,71,.36) 0 18deg,transparent 18deg 45deg,rgba(251,191,36,.32) 45deg 63deg,transparent 63deg 90deg,rgba(253,224,71,.36) 90deg 108deg,transparent 108deg 135deg,rgba(251,191,36,.32) 135deg 153deg,transparent 153deg 180deg,rgba(253,224,71,.36) 180deg 198deg,transparent 198deg 225deg,rgba(251,191,36,.32) 225deg 243deg,transparent 243deg 270deg,rgba(253,224,71,.36) 270deg 288deg,transparent 288deg 315deg,rgba(251,191,36,.32) 315deg 333deg,transparent 333deg 360deg);border-radius:50%;opacity:0;transition:opacity .4s;pointer-events:none;animation:chestRaysSpin 8s linear infinite}
+.chest-anim-stage.opened .chest-rays{opacity:1}
+.chest-anim-svg{position:relative;z-index:2;width:154px;height:138px;transition:transform .45s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
+.chest-anim-stage.shaking .chest-anim-svg{animation:chestWobble .78s ease-in-out infinite}
+.chest-anim-svg .chest-lid-group{transform-origin:70px 44px;transition:transform .58s cubic-bezier(.22,1.28,.36,1)}
+.chest-anim-stage.opened .chest-lid-group{transform:translateY(-24px) rotate(-20deg) scale(1.04)}
+.chest-anim-stage.opened .chest-glow-core{opacity:1}
+.chest-loot-card{position:relative;z-index:3;margin-top:10px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid rgba(217,119,6,.45);color:#451A03;text-align:center;animation:lootPop .48s cubic-bezier(.34,1.56,.64,1) forwards;width:100%}
+
+@keyframes vipShimmer{0%{left:-65%}45%,100%{left:135%}}
+.vip-list{display:flex;flex-direction:column;gap:14px;padding:4px 0}
+.vip-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 55%,#FDE68A 100%);border:1.5px solid rgba(217,119,6,.36);box-shadow:0 10px 24px -16px rgba(180,83,9,.45);flex-wrap:wrap}
+.vip-hero-l{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 200px}
+.vip-hero-ico{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#F59E0B,#B45309);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 18px -4px rgba(217,119,6,.5)}
+.vip-hero-ico svg{width:21px;height:21px}
+.vip-hero-eyebrow{font-size:10px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#B45309}
+.vip-hero-title{font-family:'Manrope',sans-serif;font-size:14.5px;font-weight:800;color:#451A03;line-height:1.25}
+.vip-hero-pill{font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(217,119,6,.35);color:#92400E;white-space:nowrap}
+.vip-plan{position:relative;overflow:hidden;padding:18px;border-radius:18px;background:linear-gradient(155deg,#FFFFFF 0%,#FFFBEB 100%);border:1.5px solid rgba(217,119,6,.28);box-shadow:0 10px 26px -16px rgba(180,83,9,.22);display:flex;flex-direction:column;gap:14px}
+.vip-plan.pro{background:radial-gradient(circle at 92% 8%,rgba(251,191,36,.24) 0%,transparent 52%),linear-gradient(145deg,#1A1409 0%,#2B200B 52%,#161005 100%);border:1.5px solid rgba(251,191,36,.65);box-shadow:0 16px 36px -14px rgba(217,119,6,.48),inset 0 1px 0 rgba(254,243,199,.22);color:#FEF3C7}
+.vip-plan.active{border-color:#F59E0B;box-shadow:0 0 0 2px rgba(245,158,11,.38),0 14px 28px -14px rgba(217,119,6,.45)}
+.vip-plan-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.vip-head-l{display:flex;align-items:center;gap:11px;min-width:0}
+.vip-crown-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#B45309;border:1px solid rgba(217,119,6,.3)}
+.vip-plan.pro .vip-crown-ico{background:linear-gradient(135deg,#FCD34D,#D97706);color:#1E1302;border-color:rgba(254,243,199,.5);box-shadow:0 6px 16px -4px rgba(245,158,11,.55)}
+.vip-crown-ico svg{width:20px;height:20px}
+.vip-plan-name{font-family:'Manrope',sans-serif;font-weight:800;font-size:15.5px;color:#451A03;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.vip-plan.pro .vip-plan-name{color:#FEF3C7}
+.vip-plan-sub{font-size:11.5px;font-weight:600;color:#92400E;margin-top:2px}
+.vip-plan.pro .vip-plan-sub{color:rgba(253,230,138,.78)}
+.vip-price{text-align:right;flex:none}
+.vip-price-val{font-family:'Manrope',sans-serif;font-weight:900;font-size:19px;line-height:1.1;color:#B45309;font-variant-numeric:tabular-nums}
+.vip-plan.pro .vip-price-val{color:#FDE047;text-shadow:0 2px 12px rgba(245,158,11,.35)}
+.vip-price-dur{font-size:11px;font-weight:700;color:#92400E;margin-top:2px}
+.vip-plan.pro .vip-price-dur{color:rgba(253,230,138,.75)}
+.vip-badge-elite{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,#F59E0B,#FDE047);color:#1E1302}
+.vip-badge-elite svg{width:11px;height:11px}
+.vip-perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:360px){.vip-perks{grid-template-columns:1fr}}
+.vip-perk{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:11px;background:rgba(254,243,199,.52);border:1px solid rgba(217,119,6,.2);font-size:12px;font-weight:700;color:#78350F;min-width:0}
+.vip-perk svg{width:14px;height:14px;color:#D97706;flex:none}
+.vip-plan.pro .vip-perk{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.28);color:#FEF3C7}
+.vip-plan.pro .vip-perk svg{color:#FBBF24}
+.btn-gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#B45309 0%,#D97706 24%,#F59E0B 52%,#FDE047 78%,#F59E0B 100%);color:#1E1302;font-weight:900;border:1px solid rgba(254,243,199,.7);box-shadow:0 10px 26px -6px rgba(245,158,11,.65),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-gold::after{content:"";position:absolute;top:-55%;left:-65%;width:38%;height:210%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:rotate(22deg);animation:vipShimmer 3.2s ease-in-out infinite;pointer-events:none}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 14px 32px -6px rgba(245,158,11,.82);color:#1E1302}
+.btn-champagne{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#78350F;font-weight:800;border:1.5px solid rgba(217,119,6,.42);box-shadow:0 4px 14px -6px rgba(217,119,6,.3)}
+.btn-champagne:hover{background:linear-gradient(135deg,#FDE68A,#FCD34D);transform:translateY(-1px);color:#451A03}
+
+.spon-card{padding:20px;border-radius:20px;margin-top:16px}
+.spon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+@media(max-width:780px){.spon-grid{grid-template-columns:1fr}}
+.spon-item{display:flex;flex-direction:column;gap:9px;padding:15px;border-radius:16px;background:var(--tint);border:1px solid var(--line2)}
+.spon-item.done{background:var(--green-bg);border-color:rgba(22,163,74,.25)}
+.spon-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.spon-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.spon-ico svg{width:18px;height:18px}
+.spon-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;color:var(--navy)}
+.spon-reward{font-size:12px;font-weight:700;color:var(--green)}
+.spon-item .btn{margin-top:auto}
+
+.wd-express-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:13px;background:var(--tint);border:1.5px solid var(--bd);margin-bottom:14px;cursor:pointer;transition:border-color .15s}
+.wd-express-box.on{background:var(--amber-bg);border-color:rgba(245,158,11,.45)}
+.wd-express-l{display:flex;align-items:center;gap:10px;min-width:0}
+.wd-express-l svg{width:18px;height:18px;color:#F59E0B;flex:none}
+.wd-express-l b{display:block;font-size:13px;color:var(--navy)}
+.wd-express-l small{display:block;font-size:11.5px;color:var(--gray)}
+.wd-express-box input{width:18px;height:18px;accent-color:#16A34A;cursor:pointer;flex:none}
 
 /* ---------- RESPONSIVE MOBILE ADAPTATIONS ---------- */
 @media(max-width:768px){
   .miner-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pool-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ck-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ck-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px){
   .miner-card{padding:16px}
@@ -1433,6 +1642,356 @@ html[data-theme="dark"] .scroll-list::-webkit-scrollbar-thumb:hover{
   .product-price-row .badge{font-size:9px;padding:4px 6px}
 }
 
+
+/* ============================================================
+   ULTRA-RESPONSIVE MOBILE (< 480px / 360px) & ANTI-OVERFLOW
+   ============================================================ */
+@media(max-width: 480px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  
+  /* Boutons : prévention débordement et texte propre */
+  .btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    padding: 10px 14px;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .btn-sm {
+    padding: 7px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .btn-sm svg {
+    width: 14px;
+    height: 14px;
+  }
+  .btn-xs {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  /* Cartes générales & en-têtes */
+  .card {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .sec-head {
+    margin: 16px 0 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sec-head h2 {
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-head p {
+    font-size: 12px;
+  }
+
+  /* Topbar */
+  .topbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* Shop Clicker (.ck-item) : grille à 2 rangées propre sur petit écran */
+  .ck-item {
+    display: grid !important;
+    grid-template-columns: 42px 1fr !important;
+    grid-template-rows: auto auto !important;
+    gap: 8px 10px !important;
+    align-items: start !important;
+    padding: 12px 0 !important;
+  }
+  .ck-ico {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 11px !important;
+  }
+  .ck-ico svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .ck-body {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+  }
+  .ck-name {
+    font-size: 13.5px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+  .ck-desc {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+  }
+  .ck-eff {
+    font-size: 11px !important;
+    gap: 5px !important;
+    flex-wrap: wrap !important;
+  }
+  .ck-buy {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+    justify-content: center !important;
+    padding: 9px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Tabs Clicker compacts */
+  .ck-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    margin-bottom: 12px !important;
+  }
+  .ck-tabs .chip {
+    padding: 7px 4px !important;
+    font-size: 11.5px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .ck-tabs .chip svg {
+    width: 13px !important;
+    height: 13px !important;
+    margin-right: 3px !important;
+  }
+
+  /* HUD Minage */
+  .ck-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .ck-hud .stat-tile {
+    padding: 10px 12px !important;
+  }
+  .ck-hud .stat-tile .l {
+    font-size: 11px !important;
+  }
+  .ck-hud .stat-tile .v {
+    font-size: clamp(14px, 4.2vw, 18px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .ck-hud .stat-tile .h {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Orb de minage compact sur smartphone */
+  .ck-orbwrap {
+    width: min(190px, 58vw) !important;
+  }
+  .ck-stage {
+    padding: 14px 10px !important;
+    gap: 12px !important;
+  }
+  .ck-hint {
+    font-size: 11.5px !important;
+    text-align: center !important;
+  }
+  .ck-conv-callout {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+  .ck-conv-callout .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Carte de visite Mineur Pro */
+  .miner-card {
+    padding: 16px 14px !important;
+    border-radius: 18px !important;
+  }
+  .miner-name-row h3 {
+    font-size: clamp(16px, 4.5vw, 19px) !important;
+  }
+  .miner-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin: 14px 0 12px !important;
+  }
+  .mstat-tile {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+  .mstat-ico {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+  }
+  .mstat-ico svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .mstat-data small {
+    font-size: 10.5px !important;
+  }
+  .mstat-data b {
+    font-size: clamp(13px, 3.8vw, 16px) !important;
+  }
+  .miner-card-bar {
+    padding-top: 12px !important;
+    gap: 10px !important;
+  }
+  .miner-hashrate {
+    font-size: 11.5px !important;
+  }
+  .miner-quick-btns {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .miner-quick-btns .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 11.5px !important;
+    padding: 8px 4px !important;
+  }
+
+  /* Portefeuille : actions sous la carte virtuelle */
+  .wl-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .wl-actions .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    padding: 8px 6px !important;
+  }
+
+  /* Objectifs Portefeuille : grille propre à 2 niveaux */
+  .ch-row {
+    display: grid !important;
+    grid-template-columns: 32px 1fr !important;
+    gap: 8px 10px !important;
+    align-items: start !important;
+    padding: 10px 0 !important;
+  }
+  .ch-ico {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 12px !important;
+  }
+  .ch-main {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+  }
+  .ch-meta-col {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-top: 2px !important;
+  }
+  .ch-meta-col .btn {
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+  }
+
+  /* Parrainage */
+  .rf-recur-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  .rf-recur-tile {
+    padding: 10px 12px !important;
+  }
+  .rf-share-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .rf-share-btn {
+    padding: 9px 8px !important;
+    font-size: 12px !important;
+  }
+  .rf-grades-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  .rf-calc-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Podium classement accueil */
+  .podium-grid {
+    gap: 6px !important;
+  }
+  .podium-col {
+    padding: 8px 4px 0 !important;
+  }
+  .podium-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 15px !important;
+  }
+  .podium-col b {
+    font-size: 11px !important;
+    max-width: 80px !important;
+  }
+  .podium-pts {
+    font-size: 10.5px !important;
+  }
+  .podium-gain {
+    font-size: 9.5px !important;
+  }
+
+  /* Cartes d'opérateurs Mobile Money */
+  .method-card {
+    padding: 10px 12px !important;
+  }
+  .method-card .t {
+    font-size: 13px !important;
+  }
+  .method-card .s {
+    font-size: 11px !important;
+  }
+}
+
+@media(max-width: 360px) {
+  .ck-tabs .chip svg {
+    display: none !important;
+  }
+  .miner-quick-btns {
+    grid-template-columns: 1fr !important;
+  }
+  .wl-actions {
+    grid-template-columns: 1fr !important;
+  }
+  .rf-share-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1506,14 +2065,14 @@ const Store={
     const before=db.withdraw_objectives.length;
     db.withdraw_objectives=db.withdraw_objectives.filter(x=>!['games_played','challenges_done','clicker_points','clicks_total'].includes(x.type));
     // Garantir les 5 objectifs officiels
-    const reqObjIds = ['obj-ref-4', 'obj-unl-2', 'obj-stp-5', 'obj-cry-5m', 'obj-cli-10k'];
-    if(!db.withdraw_objectives.some(o => reqObjIds.includes(o.id))){
+    const reqObjIds = ['obj-ref-6', 'obj-unl-4', 'obj-stp-5', 'obj-cry-10m', 'obj-cli-15k'];
+    if(!reqObjIds.every(id => db.withdraw_objectives.some(o => o.id === id))){
       db.withdraw_objectives = [
-        {id:'obj-ref-4', title:'Inviter 4 amis', description:'Partage ton lien personnel ou ton QR code avec tes proches.', type:'referrals_total', target:4, active:true, order:1},
-        {id:'obj-unl-2', title:'2 Inscriptions avec déblocage de compte avec 3000F', description:'Deux de tes filleuls règlent leurs frais de déblocage (3000 F).', type:'referrals_unlocked', target:2, active:true, order:2},
-        {id:'obj-stp-5', title:'Compléter 5 étapes de validation', description:'Vérifie e-mail, téléphone, photo, moyen de paiement et premier minage.', type:'validation_steps', target:5, active:true, order:3},
-        {id:'obj-cry-5m', title:'Mine 5 000 000 de Cryto', description:'Génère au moins 5 000 000 de points de crypto dans La Crypte.', type:'crypto_mined', target:5000000, active:true, order:4},
-        {id:'obj-cli-10k', title:'Atteindre 10 000 Cli', description:'Atteins un cumul ou un solde de 10 000 Cli sur ton compte Clicash.', type:'total_earned', target:10000, active:true, order:5}
+        {id:'obj-ref-6', title:'Inviter 6 amis', description:'Partage ton lien ou QR code.', type:'referrals_total', target:6, active:true, order:1},
+        {id:'obj-unl-4', title:'4 amis avec validation 3 000 F', description:'4 filleuls activent leur compte.', type:'referrals_unlocked', target:4, active:true, order:2},
+        {id:'obj-stp-5', title:'Compléter 5 étapes de validation', description:'Profil vérifié, paiement et minage.', type:'validation_steps', target:5, active:true, order:3},
+        {id:'obj-cry-10m', title:'Mine 10 000 000 de Crypto', description:'Atteins 10 M de Crypto dans La Crypte.', type:'crypto_mined', target:10000000, active:true, order:4},
+        {id:'obj-cli-15k', title:'Atteindre 15 000 Cli', description:'Cumule 15 000 Cli sur ton compte.', type:'total_earned', target:15000, active:true, order:5}
       ];
       changed = true;
     }
@@ -1855,18 +2414,18 @@ const CK_CFG={
 };
 
 const CK_UPG=[
-  {id:'power',icon:'mouse-pointer-click',name:'Puissance de Hachage',desc:'Chaque coup extrait davantage de blocs de crypto.',max:50,base:25,growth:1.42,eff:l=>(1+l)+' Crypto / clic'},
-  {id:'mult', icon:'flame',              name:'Overclocking GPU',    desc:'Multiplie tous tes gains : clics, rigs et blocs rares.',max:30,base:200,growth:1.68,eff:l=>'×'+(1+0.1*l).toFixed(1).replace('.',',')},
-  {id:'multi',icon:'layers',             name:'Multi-threads',       desc:'Chaque clic traite plusieurs blocs simultanément.',max:5,base:1000,growth:3.4,eff:l=>(1+l)+' bloc'+(l>0?'s':'')+' / tap'},
-  {id:'speed',icon:'gauge',              name:'Vitesse du Bus',      desc:'Auto-mineurs plus rapides et combo plus tolérant.',max:20,base:300,growth:1.58,eff:l=>'+'+(l*10)+' % vitesse'},
-  {id:'luck', icon:'sparkles',           name:'Scanner de Blocs Rares',desc:'Augmente les chances de dénicher des gemmes & coffres.',max:20,base:400,growth:1.55,eff:l=>(3+l)+' % de chance'}
+  {id:'power',icon:'mouse-pointer-click',name:'Puissance de Hachage',desc:'Chaque coup extrait davantage de blocs de crypto.',max:50,base:25,growth:1.42,cliUnlock:0,eff:l=>(1+l)+' Crypto / clic'},
+  {id:'mult', icon:'flame',              name:'Overclocking GPU',    desc:'Multiplie tous tes gains : clics, rigs et blocs rares.',max:30,base:200,growth:1.68,cliUnlock:0,eff:l=>'×'+(1+0.1*l).toFixed(1).replace('.',',')},
+  {id:'multi',icon:'layers',             name:'Multi-threads',       desc:'Chaque clic traite plusieurs blocs simultanément.',max:5,base:1000,growth:3.4,cliUnlock:1000,eff:l=>(1+l)+' bloc'+(l>0?'s':'')+' / tap'},
+  {id:'speed',icon:'gauge',              name:'Vitesse du Bus',      desc:'Auto-mineurs plus rapides et combo plus tolérant.',max:20,base:300,growth:1.58,cliUnlock:1000,eff:l=>'+'+(l*10)+' % vitesse'},
+  {id:'luck', icon:'sparkles',           name:'Scanner de Blocs Rares',desc:'Augmente les chances de dénicher des gemmes & coffres.',max:20,base:400,growth:1.55,cliUnlock:1000,eff:l=>(3+l)+' % de chance'}
 ];
 
 const CK_AUTO=[
-  {id:'a1',icon:'hand',    name:'Clé USB ASIC',      desc:'Mini-mineur USB économique, tourne sans interruption.', rate:0.5,cost:50,    unlock:0},
-  {id:'a2',icon:'bot',     name:'Rig GPU 6x',        desc:'Cartes graphiques overclockées dédiées au minage.',   rate:4,  cost:500,   unlock:2000},
-  {id:'a3',icon:'server',  name:'Serveur ASIC Pro',  desc:'Puissance industrielle pour miner des milliers de blocs.', rate:30,cost:6000, unlock:25000},
-  {id:'a4',icon:'factory', name:'Ferme Quantique',   desc:'Infrastructure de datacenter à rendement massif.',   rate:220,cost:80000, unlock:250000}
+  {id:'a1', icon:'hand',    name:'Clé USB ASIC',      desc:'Mini-mineur USB économique, tourne sans interruption.', rate:0.5, cost:50,    cliUnlock:0},
+  {id:'a2', icon:'bot',     name:'Rig GPU 6x',        desc:'Cartes graphiques haute puissance dédiées au minage H24.', rate:4,   cost:500,   cliUnlock:1000},
+  {id:'a3', icon:'server',  name:'Serveur ASIC Pro',  desc:'Puissance industrielle pour miner des milliers de blocs.', rate:30,cost:4000, cliUnlock:2000},
+  {id:'a4', icon:'factory', name:'Ferme Quantique',   desc:'Infrastructure datacenter à rendement massif.',        rate:220, cost:25000,cliUnlock:3000}
 ];
 
 const CK_BOOST=[
@@ -1934,16 +2493,20 @@ const Clicker={
   rollDay(){ const s=this.S; if(s.day!==ckDay()){ s.day=ckDay(); s.dayClicks=0; } },
   dayClicks(userId){ const s=Store.read().clicker_states.find(x=>x.userId===userId); return (s&&s.day===ckDay())?s.dayClicks:0; },
 
+  upLvl(id){ return this.upUnlocked(id)?(this.S.up[id]||0):0; },
   boostOn(id,now){ return this.S.boost[id].until>(now||Date.now()); },
-  multG(){ return 1+0.1*this.S.up.mult; },
+  multG(){
+    const v=(typeof VIP!=='undefined'&&this.S&&VIP.get(this.S.userId));
+    return (1+0.1*this.S.up.mult)*(v?v.plan.mult:1);
+  },
   comboMult(){ return 1+Math.min(this.combo,CK_CFG.COMBO_MAX)*0.02; },
   perHit(now){ return (1+this.S.up.power)*this.multG()*(this.boostOn('frenzy',now)?2:1)*this.comboMult(); },
-  hitsPerTap(){ return 1+this.S.up.multi; },
-  dropChance(now){ return Math.min(0.4, 0.03+0.01*this.S.up.luck+(this.boostOn('gold',now)?0.25:0)); },
+  hitsPerTap(){ return 1+this.upLvl('multi'); },
+  dropChance(now){ return Math.min(0.4, 0.03+0.01*this.upLvl('luck')+(this.boostOn('gold',now)?0.25:0)); },
   pps(now,noBoost){
     const s=this.S; let base=0;
     CK_AUTO.forEach(a=>{ base+=a.rate*(s.auto[a.id]||0); });
-    return base*(1+0.1*s.up.speed)*this.multG()*((!noBoost&&this.boostOn('turbo',now))?3:1);
+    return base*(1+0.1*this.upLvl('speed'))*this.multG()*((!noBoost&&this.boostOn('turbo',now))?3:1);
   },
 
   tap(now,trusted){
@@ -1951,7 +2514,7 @@ const Clicker={
     this.hist=this.hist.filter(t=>now-t<1000);
     if(this.hist.length>=CK_CFG.MAX_CPS) return {ok:false,blocked:true};
     this.hist.push(now); const s=this.S; this.rollDay();
-    const win=CK_CFG.COMBO_WINDOW*(1+0.1*s.up.speed);
+    const win=CK_CFG.COMBO_WINDOW*(1+0.1*this.upLvl('speed'));
     this.combo=(now-this.lastTap<=win)?this.combo+1:1;
     this.lastTap=now;
     const hits=this.hitsPerTap(), per=this.perHit(now), gain=per*hits;
@@ -1983,22 +2546,76 @@ const Clicker={
     return g;
   },
 
+  upUnlocked(id){
+    const d=CK_UPG.find(x=>x.id===id);
+    if(!d) return false;
+    if(!d.cliUnlock) return true;
+    const s=this.S;
+    return !!(s&&s.unlocked_cli&&s.unlocked_cli['up_'+id]);
+  },
   upCost(id){ const d=CK_UPG.find(x=>x.id===id); return Math.ceil(d.base*Math.pow(d.growth,this.S.up[id])); },
   buyUp(id){
     const d=CK_UPG.find(x=>x.id===id), s=this.S; if(!d) return ckErr('Amélioration inconnue.');
+    if(!this.upUnlocked(id)) return this.unlockWithCli(id,'up');
     if(s.up[id]>=d.max) return ckErr('Niveau maximum atteint.');
     const c=this.upCost(id); if(s.points<c) return ckErr('Pas assez de Crypto.');
     s.points-=c; s.up[id]++; s.activeAt=new Date().toISOString(); this.save();
     return {ok:true};
   },
-  autoCost(id){ const d=CK_AUTO.find(x=>x.id===id); return Math.ceil(d.cost*Math.pow(CK_CFG.AUTO_GROWTH,this.S.auto[id])); },
-  autoUnlocked(id){ return this.S.lifetime>=CK_AUTO.find(x=>x.id===id).unlock; },
+  autoUnlocked(id){
+    const d = CK_AUTO.find(x => x.id === id);
+    if(!d) return false;
+    if(!d.cliUnlock) return true;
+    const s = this.S;
+    return (s && s.auto && (s.auto[id] > 0)) || (s && s.unlocked_cli && !!s.unlocked_cli[id]);
+  },
+  autoCost(id){
+    const d = CK_AUTO.find(x => x.id === id), s = this.S;
+    const lvl = Math.max(0, (s.auto[id] || 0));
+    return Math.ceil(d.cost * Math.pow(CK_CFG.AUTO_GROWTH, lvl));
+  },
   buyAuto(id){
-    const d=CK_AUTO.find(x=>x.id===id), s=this.S; if(!d) return ckErr('Mineur inconnu.');
-    if(!this.autoUnlocked(id)) return ckErr('Mineur encore verrouillé.');
-    const c=this.autoCost(id); if(s.points<c) return ckErr('Pas assez de Crypto.');
-    s.points-=c; s.auto[id]++; s.activeAt=new Date().toISOString(); this.save();
-    return {ok:true};
+    const d = CK_AUTO.find(x => x.id === id), s = this.S;
+    if(!d) return ckErr('Mineur inconnu.');
+    if(!this.autoUnlocked(id)){
+      return this.unlockWithCli(id,'auto');
+    }
+    const c = this.autoCost(id);
+    if(s.points < c) return ckErr('Pas assez de Crypto (coût : ' + ckFmt(c) + ' Crypto).');
+    s.points -= c;
+    s.auto[id] = (s.auto[id] || 0) + 1;
+    s.activeAt = new Date().toISOString();
+    this.save();
+    return { ok: true, upgraded: true, level: s.auto[id] };
+  },
+  unlockWithCli(id, kind){
+    kind = kind || 'auto';
+    const isUp = kind === 'up';
+    const d = (isUp ? CK_UPG : CK_AUTO).find(x => x.id === id);
+    if(!d) return ckErr(isUp ? 'Amélioration introuvable.' : 'Mineur introuvable.');
+    const u = Auth.currentUser();
+    if(!u) return ckErr('Non connecté.');
+    const w = Wallet.get(u.id);
+    const cost = d.cliUnlock;
+    if(!cost) return ckErr('Cet élément ne nécessite pas de déblocage en CLI.');
+    if(isUp ? this.upUnlocked(id) : this.autoUnlocked(id)) return ckErr('Cet élément est déjà débloqué.');
+    if(w.balance < cost){
+      return { ok: false, needDeposit: true, err: 'Solde insuffisant : il vous faut ' + fmt(cost) + ' CLI (F CFA) pour débloquer ' + d.name + ' (solde actuel : ' + fmt(w.balance) + ' CLI).' };
+    }
+    const deb = Wallet.debit(u.id, cost, 'achat', 'Déblocage ' + (isUp ? 'amélioration' : 'matériel') + ' : ' + d.name);
+    if(!deb.ok) return ckErr(deb.err || 'Échec du débit portefeuille.');
+    const s = this.S;
+    s.unlocked_cli = s.unlocked_cli || {};
+    if(isUp){
+      s.up[id] = Math.max(1, s.up[id] || 0);
+      s.unlocked_cli['up_' + id] = true;
+    } else {
+      s.auto[id] = Math.max(1, s.auto[id] || 0);
+      s.unlocked_cli[id] = true;
+    }
+    s.activeAt = new Date().toISOString();
+    this.save();
+    return { ok: true, item: d, miner: d, kind };
   },
   boostCost(id){
     const d=CK_BOOST.find(x=>x.id===id);
@@ -2029,14 +2646,18 @@ const Clicker={
 
   /* Conversion Crypto -> FCFA (CLI) */
   convertible(){ return Math.floor(this.S.points / CK_CFG.RATE); },
+  dailyCap(){
+    const v=(typeof VIP!=='undefined'&&this.S&&VIP.get(this.S.userId));
+    return v?v.plan.cap:(CONFIG.GAME_DAILY_CAP||5000);
+  },
   todayConverted(){ return Wallet.todayGameEarned(this.S.userId, 'clicker'); },
-  remainingToday(){ return Math.max(0, (CONFIG.GAME_DAILY_CAP || 5000) - this.todayConverted()); },
+  remainingToday(){ return Math.max(0, this.dailyCap() - this.todayConverted()); },
   convert(raw){
     const s=this.S, n=Number(raw);
     if(raw===''||raw==null||!Number.isInteger(n)||n<1) return ckErr('Saisis un nombre entier de FCFA (minimum 1 FCFA).');
     if(n>this.convertible()) return ckErr('Crypto insuffisante : il te faut ' + ckFmt(n*CK_CFG.RATE) + ' Crypto pour obtenir ' + fmt(n) + ' FCFA.');
     const left=this.remainingToday();
-    if(left<1) return ckErr('Plafond quotidien atteint (' + fmt(CONFIG.GAME_DAILY_CAP||5000) + ' FCFA) : reviens demain !');
+    if(left<1) return ckErr('Plafond quotidien atteint (' + fmt(this.dailyCap()) + ' FCFA) : reviens demain !');
     if(n>left) return ckErr('Plafond du jour : il te reste ' + fmt(left) + ' FCFA convertible(s) aujourd’hui.');
     const cryptoCost = n * CK_CFG.RATE;
     s.points -= cryptoCost;
@@ -2060,6 +2681,169 @@ const Market={
     const row={id:'DEP-'+uid(),userId,amount,cli:amount,fee:0,method,status:'Prestataire non connecté',createdAt:new Date().toISOString(),reference:'DP-'+genCode(8)};
     Store.mutate(db=>db.market_deposits.unshift(row));
     return {ok:true,row};
+  }
+};
+
+/* ---------- Pass VIP, Roue de la Fortune, Coffres & Bonus Sponsorisés ---------- */
+const VIP_PLANS=[
+  {id:'hebdo',name:'Pass Mineur Hebdo',sub:'Boost rapide · 7 jours',days:7,cost:1500,mult:1.5,cap:8000,freeWheel:0,zeroFee:true,perks:[{i:'zap',t:'Minage ×1,5'},{i:'banknote',t:'Plafond 8 000 F/j'},{i:'shield-check',t:'0 % frais retrait'},{i:'award',t:'Badge VIP Accueil'}]},
+  {id:'pro',name:'Pass Mineur Pro',sub:'Statut Élite · 30 jours',days:30,cost:4500,mult:2.0,cap:15000,freeWheel:1,zeroFee:true,perks:[{i:'flame',t:'Minage ×2,0'},{i:'banknote',t:'Plafond 15 000 F/j'},{i:'shield-check',t:'0 % frais retrait'},{i:'clover',t:'+1 Roue gratuite / j'}]}
+];
+const VIP={
+  get(userId){
+    const s=(Store.read().user_settings||[]).find(x=>x.userId===userId);
+    if(!s||!s.vipPlan||!s.vipUntil) return null;
+    const until=new Date(s.vipUntil).getTime(), now=Date.now();
+    if(until<=now) return null;
+    const plan=VIP_PLANS.find(p=>p.id===s.vipPlan);
+    if(!plan) return null;
+    const leftMs=until-now;
+    return {plan,until,daysLeft:Math.max(1,Math.ceil(leftMs/864e5)),hoursLeft:Math.max(1,Math.ceil(leftMs/36e5))};
+  },
+  buy(planId){
+    const u=Auth.currentUser(); if(!u) return ckErr('Non connecté.');
+    const plan=VIP_PLANS.find(p=>p.id===planId); if(!plan) return ckErr('Offre introuvable.');
+    const w=Wallet.get(u.id);
+    if(w.balance<plan.cost) return {ok:false,needDeposit:true,err:'Solde insuffisant : il faut '+fmt(plan.cost)+' CLI ('+fmt(plan.cost)+' F).'};
+    const deb=Wallet.debit(u.id,plan.cost,'achat','Abonnement '+plan.name+' ('+plan.days+' j)');
+    if(!deb.ok) return ckErr(deb.err||'Échec du débit.');
+    const cur=this.get(u.id);
+    const base=(cur&&cur.plan.id===plan.id)?cur.until:Date.now();
+    const newUntil=new Date(base+plan.days*864e5).toISOString();
+    Store.mutate(db=>{
+      let s=(db.user_settings=db.user_settings||[]).find(x=>x.userId===u.id);
+      if(!s){s={userId:u.id};db.user_settings.push(s);}
+      s.vipPlan=plan.id; s.vipUntil=newUntil;
+    });
+    Notif.add(u.id,{title:plan.name+' activé !',msg:'Avantages actifs pendant '+plan.days+' jours.',cat:'portefeuille'});
+    return {ok:true,plan};
+  }
+};
+
+const WHEEL_SEGMENTS=[
+  {id:'c1',label:'+2 500 Crypto',short:'+2,5k 💎',type:'crypto',val:2500,color:'#16A34A',w:20},
+  {id:'n1',label:'Pas de chance',short:'Pas de chance',type:'none',val:0,color:'#334155',w:18},
+  {id:'f1',label:'+100 CLI',short:'+100 F',type:'cli',val:100,color:'#0284C7',w:12},
+  {id:'c2',label:'+10 000 Crypto',short:'+10k 💎',type:'crypto',val:10000,color:'#059669',w:15},
+  {id:'n2',label:'Pas de chance',short:'Retente !',type:'none',val:0,color:'#1E293B',w:14},
+  {id:'f2',label:'+500 CLI',short:'+500 F',type:'cli',val:500,color:'#6366F1',w:5},
+  {id:'b1',label:'Boost ×2 (5 min)',short:'Boost ×2',type:'boost',val:300,color:'#9333EA',w:9},
+  {id:'f3',label:'Jackpot +1 500 CLI',short:'1 500 F ★',type:'cli',val:1500,color:'#DC2626',w:2},
+  {id:'c3',label:'+25 000 Crypto',short:'+25k 💎',type:'crypto',val:25000,color:'#D97706',w:9},
+  {id:'n3',label:'Pas de chance',short:'Dommage',type:'none',val:0,color:'#475569',w:10}
+];
+const WHEEL_COST=300;
+const CHEST_PACKS=[
+  {id:'bronze',tier:'bronze',name:'Coffre Bronze',tag:'Découverte',cost:500,desc:'Idéal pour tenter un gros boost Crypto ou CLI dès 500 F.',odds:[['Crypto','300k – 1,2M'],['Gains directs','200 – 1 000 CLI'],['Chance gain max','100 % gagnant']],color:'#B45309',gold:false},
+  {id:'gold',tier:'gold',name:'Coffre Or VIP',tag:'★ Le Plus Vendu',cost:2000,desc:'Trésor 24K haute valeur avec Boost Turbo 2 min garanti.',odds:[['Crypto','1,5M – 6,0M'],['Gains directs','1 000 – 4 500 CLI'],['Bonus inclus','Boost ×2 (2 min)']],color:'#D97706',gold:true},
+  {id:'diamant',tier:'diamant',name:'Coffre Royal Diamant',tag:'👑 Jackpot Élite',cost:5000,desc:'Le coffre suprême pour exploser ton solde et ton classement.',odds:[['Crypto','4,0M – 15,0M'],['Gains directs','3 000 – 12 000 CLI'],['Bonus inclus','Turbo + Frénésie 5 min']],color:'#0284C7',gold:false}
+];
+const Wheel={
+  freeLimit(userId){ const v=VIP.get(userId); return 1+(v?v.plan.freeWheel:0); },
+  freeLeft(userId){
+    const s=(Store.read().user_settings||[]).find(x=>x.userId===userId);
+    const used=(s&&s.wheelDay===ckDay())?(s.wheelFreeUsed||0):0;
+    return Math.max(0,this.freeLimit(userId)-used);
+  },
+  pickIdx(){
+    const total=WHEEL_SEGMENTS.reduce((a,b)=>a+b.w,0);
+    let r=Math.random()*total;
+    for(let i=0;i<WHEEL_SEGMENTS.length;i++){ r-=WHEEL_SEGMENTS[i].w; if(r<=0) return i; }
+    return 0;
+  },
+  spin(usePaid){
+    const u=Auth.currentUser(); if(!u) return ckErr('Non connecté.');
+    if(!usePaid){
+      if(this.freeLeft(u.id)<=0) return ckErr('Aucun tour gratuit disponible aujourd’hui.');
+      Store.mutate(db=>{
+        let s=(db.user_settings=db.user_settings||[]).find(x=>x.userId===u.id);
+        if(!s){s={userId:u.id};db.user_settings.push(s);}
+        if(s.wheelDay!==ckDay()){s.wheelDay=ckDay();s.wheelFreeUsed=0;}
+        s.wheelFreeUsed=(s.wheelFreeUsed||0)+1;
+      });
+    } else {
+      const w=Wallet.get(u.id);
+      if(w.balance<WHEEL_COST) return {ok:false,needDeposit:true,err:'Solde insuffisant : il faut '+fmt(WHEEL_COST)+' CLI.'};
+      const deb=Wallet.debit(u.id,WHEEL_COST,'achat','Lancer Roue de la Fortune');
+      if(!deb.ok) return ckErr(deb.err||'Échec du débit.');
+    }
+    const idx=this.pickIdx(), seg=WHEEL_SEGMENTS[idx];
+    const S=Clicker.load(u.id);
+    if(seg.type==='crypto'){ S.points+=seg.val; S.lifetime+=seg.val; Clicker.save(); }
+    else if(seg.type==='cli'){ Wallet.credit(u.id,seg.val,'jeu','Gain Roue : '+seg.label); }
+    else if(seg.type==='boost'){
+      const now=Date.now();
+      S.boost.frenzy.until=Math.max(S.boost.frenzy.until||0,now)+seg.val*1000;
+      S.boost.turbo.until=Math.max(S.boost.turbo.until||0,now)+seg.val*1000;
+      Clicker.save();
+    }
+    return {ok:true,idx,seg,won:seg.type!=='none'};
+  },
+  openChest(chestId){
+    const u=Auth.currentUser(); if(!u) return ckErr('Non connecté.');
+    const ch=CHEST_PACKS.find(c=>c.id===chestId); if(!ch) return ckErr('Coffre inconnu.');
+    const w=Wallet.get(u.id);
+    if(w.balance<ch.cost) return {ok:false,needDeposit:true,err:'Solde insuffisant : il faut '+fmt(ch.cost)+' CLI.'};
+    const deb=Wallet.debit(u.id,ch.cost,'achat','Ouverture '+ch.name);
+    if(!deb.ok) return ckErr(deb.err||'Échec du débit.');
+    const S=Clicker.load(u.id), isGold=ch.id==='gold', isDiam=ch.id==='diamant';
+    const roll=Math.random();
+    let prizeLabel='', prizeType='crypto', val=0, bonusTxt='';
+    if(roll<(isDiam?0.55:(isGold?0.62:0.74))){
+      val=isDiam?(4000000+Math.floor(Math.random()*11000000)):(isGold?(1500000+Math.floor(Math.random()*4500000)):(300000+Math.floor(Math.random()*900000)));
+      S.points+=val; S.lifetime+=val;
+      prizeLabel='+'+ckFmt(val)+' Crypto';
+    } else {
+      prizeType='cli';
+      val=isDiam?(3000+Math.floor(Math.random()*9000)):(isGold?(1000+Math.floor(Math.random()*3500)):(200+Math.floor(Math.random()*800)));
+      Wallet.credit(u.id,val,'jeu',ch.name+' : +'+fmt(val)+' CLI');
+      prizeLabel='+'+fmt(val)+' CLI';
+    }
+    if(isDiam){
+      const now=Date.now();
+      S.boost.turbo.until=Math.max(S.boost.turbo.until||0,now)+300000;
+      S.boost.frenzy.until=Math.max(S.boost.frenzy.until||0,now)+300000;
+      bonusTxt=' + Turbo & Frénésie 5 min';
+    } else if(isGold){
+      const now=Date.now();
+      S.boost.turbo.until=Math.max(S.boost.turbo.until||0,now)+120000;
+      bonusTxt=' + Boost Turbo 2 min';
+    }
+    Clicker.save();
+    return {ok:true,chest:ch,prizeLabel:prizeLabel+bonusTxt,mainPrize:prizeLabel,bonusTxt,prizeType,val};
+  }
+};
+
+const SPONSOR_OFFERS=[
+  {id:'sp_video',title:'Vidéo Sponsorisée',reward:1500,limitDay:5,waitSec:10,once:false,icon:'play',color:'#D97706',bg:'#FEF3C7',url:''},
+  {id:'sp_tg',title:'Chaîne Partenaire',reward:2500,limitDay:1,waitSec:6,once:true,icon:'send',color:'#0088CC',bg:'#E0F2FE',url:'https://t.me/'},
+  {id:'sp_offer',title:'Offre Partenaire',reward:3000,limitDay:1,waitSec:8,once:false,icon:'tv',color:'#16A34A',bg:'var(--green-bg)',url:''}
+];
+const Sponsored={
+  info(userId,offerId){
+    const off=SPONSOR_OFFERS.find(o=>o.id===offerId); if(!off) return {left:0,done:0,max:0};
+    const s=(Store.read().user_settings||[]).find(x=>x.userId===userId)||{};
+    if(off.once){
+      const used=!!(s.sponOnce&&s.sponOnce[offerId]);
+      return {left:used?0:1,done:used?1:0,max:1};
+    }
+    const counts=(s.sponDay===ckDay()&&s.sponCounts)?s.sponCounts:{};
+    const done=counts[offerId]||0;
+    return {left:Math.max(0,off.limitDay-done),done,max:off.limitDay};
+  },
+  claim(userId,offerId){
+    const off=SPONSOR_OFFERS.find(o=>o.id===offerId); if(!off) return ckErr('Offre introuvable.');
+    const st=this.info(userId,offerId);
+    if(st.left<=0) return ckErr('Limite atteinte pour cette offre.');
+    Store.mutate(db=>{
+      let s=(db.user_settings=db.user_settings||[]).find(x=>x.userId===userId);
+      if(!s){s={userId};db.user_settings.push(s);}
+      if(off.once){ s.sponOnce=s.sponOnce||{}; s.sponOnce[offerId]=true; }
+      else { if(s.sponDay!==ckDay()){s.sponDay=ckDay();s.sponCounts={};} s.sponCounts=s.sponCounts||{}; s.sponCounts[offerId]=(s.sponCounts[offerId]||0)+1; }
+    });
+    const S=Clicker.load(userId);
+    S.points+=off.reward; S.lifetime+=off.reward; Clicker.save();
+    return {ok:true,reward:off.reward,offer:off};
   }
 };
 
@@ -2208,11 +2992,11 @@ const Referral={
   steps(userId){ const db=Store.read(); const u=db.users.find(x=>x.id===userId)||{};
     const S = (typeof Clicker !== 'undefined' && Clicker.load) ? Clicker.load(userId) : { clicks: 0 };
     return [
-      {t:'Adresse e-mail vérifiée', ok:!!u.emailVerified},
-      {t:'Numéro de téléphone renseigné', ok:!!u.phone},
-      {t:'Photo de profil ajoutée', ok:!!u.avatar},
-      {t:'Moyen de retrait enregistré', ok:!!u.payout},
-      {t:'Premier bloc de crypto miné', ok:(S.clicks > 0)} ]; }
+      {t:'E-mail vérifié', ok:!!u.emailVerified, ico:'mail', btn:'Vérifier', act:'openVerifyModal()'},
+      {t:'Téléphone renseigné', ok:!!u.phone, ico:'smartphone', btn:'Ajouter', act:'openProfileEdit()'},
+      {t:'Photo de profil', ok:!!u.avatar, ico:'camera', btn:'Ajouter', act:'openProfileEdit()'},
+      {t:'Moyen de retrait', ok:!!u.payout, ico:'landmark', btn:'Configurer', act:'wdPayoutModal()'},
+      {t:'Premier bloc miné', ok:(S.clicks > 0), ico:'flame', btn:'Miner', act:"go('crypto')"} ]; }
 };
 const Notif={
   add(userId,n){ Store.mutate(db=>db.notifications.unshift({id:uid(),userId,title:n.title,msg:n.msg,cat:n.cat||'systeme',read:false,date:new Date().toISOString()})); },
@@ -2259,6 +3043,8 @@ function activityRow(tx){ const i=TX_ICON[tx.type]||['info','#ECEEF1','#6B7280']
 const NAV=[
   {p:'home',l:'Accueil',i:'home'},
   {p:'crypto',l:'Crypte (Minage)',i:'flame'},
+  {p:'wheel',l:'Roue de la Fortune',i:'clover'},
+  {p:'chests',l:'Coffres Mystères',i:'gift'},
   {p:'wallet',l:'Portefeuille',i:'wallet'},
   {p:'convert',l:'Convertir',i:'repeat'},
   {p:'withdraw',l:'Dépôt / Retrait',i:'landmark'},
@@ -2281,7 +3067,40 @@ function sidebarHTML(active,u){ const unread=Notif.unread(u.id);
   +'<button class="sb-item'+(active==='notifications'?' active':'')+'" onclick="go(\'notifications\')">'+ic('bell')+'Notifications'+(unread?'<span class="badge b-blue">'+unread+'</span>':'')+'</button></nav>'
   +'<div class="sb-user">'+avatarHTML(u)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(u.prenom)+' '+esc(u.nom)+'</div><div class="em">'+esc(u.email)+'</div></div>'
   +'<button class="icon-btn" title="Déconnexion" onclick="doLogout()">'+ic('log-out')+'</button></div></aside>'; }
-function bottomNavHTML(active){ return '<nav class="bottomnav">'+BNAV.map(n=>'<button class="bnav-item'+(active===n.p?' active':'')+(n.c?' center':'')+'" onclick="go(\''+n.p+'\')">'+ic(n.i)+n.l+'</button>').join('')+'</nav>'; }
+function goVipPro(){
+  _ckTab='vip';
+  go('crypto');
+  setTimeout(()=>{ const el=document.getElementById('vipProCard'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },90);
+}
+function chestFabClick(btn){
+  if(btn){ btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
+  setTimeout(()=>go('chests'), 200);
+}
+function chestFabHTML(){
+  return '<div class="chest-fab-wrap">'
+    +'<button type="button" class="chest-fab" onclick="chestFabClick(this)" aria-label="Coffres Mystères">'
+      +ic('gift')
+      +'<span class="wheel-fab-tag chest-fab-tag">OR</span>'
+    +'</button>'
+    +'<span class="wheel-fab-lbl">Coffres</span>'
+  +'</div>';
+}
+function wheelFabClick(btn){
+  if(btn){ btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
+  setTimeout(()=>go('wheel'), 220);
+}
+function wheelFabHTML(u){
+  const free=(typeof Wheel!=='undefined'&&u)?Wheel.freeLeft(u.id):0;
+  return '<div class="wheel-fab-wrap">'
+    +'<button type="button" class="wheel-fab" onclick="wheelFabClick(this)" aria-label="Roue de la Fortune">'
+      +'<span class="wheel-fab-disc"></span>'
+      +'<span class="wheel-fab-core">'+ic('clover')+'</span>'
+      +(free>0?'<span class="wheel-fab-tag">'+free+' Libre</span>':'')
+    +'</button>'
+    +'<span class="wheel-fab-lbl">Roue</span>'
+  +'</div>';
+}
+function bottomNavHTML(active,u){ return '<div class="fab-mobile-stack">'+chestFabHTML()+wheelFabHTML(u)+'</div><nav class="bottomnav">'+BNAV.map(n=>'<button class="bnav-item'+(active===n.p?' active':'')+(n.c?' center':'')+'" onclick="go(\''+n.p+'\')">'+ic(n.i)+n.l+'</button>').join('')+'</nav>'; }
 function shellHTML(active,content,u){ const unread=Notif.unread(u.id);
   return '<div class="layout">'+sidebarHTML(active,u)
   +'<div class="main"><header class="topbar"><button class="tb-balance" id="tbBalance" onclick="go(\'wallet\')" aria-label="Mon solde en Cli" title="Mon portefeuille">'+cliIco()+'<b id="tbBal">'+topBalText(u)+'</b><span class="tbb-unit">Cli</span></button>'
@@ -2289,7 +3108,7 @@ function shellHTML(active,content,u){ const unread=Notif.unread(u.id);
   +'<button class="tb-avatar" onclick="go(\'settings\')" title="Profil">'+avatarHTML(u)+'</button></div></header>'
   +'<main class="content page" id="page">'+content+'</main>'
   +'<div class="footer-note">Clicash · Plateforme de minage crypto communautaire. 1 000 Crypto = 1 FCFA (CLI) convertible sur ton portefeuille Mobile Money.</div>'
-  +'</div>'+bottomNavHTML(active)+'</div>'; }
+  +'</div>'+bottomNavHTML(active,u)+'</div>'; }
 
 function parseHash(){ const h=(location.hash||'').replace(/^#\/?/,''); const parts=h.split('/'); return {page:parts[0]||'welcome', param:parts[1]}; }
 function render(){ route(); }
@@ -2468,6 +3287,7 @@ function minerBusinessCardHTML(u, S, w, pps, hide){
   const teamCount = Store.read().referral_relations.filter(r => r.referrerId === u.id).length;
   const gradeInfo = Referral.grade(teamCount);
   const curGrade = gradeInfo.cur;
+  const vip = VIP.get(u.id);
 
   return '<div class="card miner-card">'
     +'<div class="miner-card-glow"></div>'
@@ -2481,6 +3301,7 @@ function minerBusinessCardHTML(u, S, w, pps, hide){
           +'<div class="miner-name-row">'
             +'<h3>'+esc(u.prenom)+' '+esc(u.nom)+'</h3>'
             +'<span class="miner-grade-badge '+curGrade.badgeCls+'">'+ic(curGrade.icon)+'Grade '+curGrade.name+'</span>'
+            +(vip?'<span class="miner-grade-badge grade-badge-or">'+ic('crown')+esc(vip.plan.id==='pro'?'VIP Pro':'VIP Hebdo')+'</span>':'')
           +'</div>'
           +'<div class="miner-meta">'
             +'<span class="miner-pseudo">@'+esc(u.pseudo)+'</span>'
@@ -2525,7 +3346,17 @@ function minerBusinessCardHTML(u, S, w, pps, hide){
         +'<button class="btn btn-ghost-glass btn-sm" onclick="go(\'withdraw\')">'+ic('landmark')+'Dépôt / Retrait</button>'
       +'</div>'
     +'</div>'
-  +'</div>';
+  +'</div>'
+  +'<button type="button" class="btn-gold miner-vip-cta" onclick="goVipPro()">'
+    +'<div class="miner-vip-cta-l">'
+      +'<div class="miner-vip-ico">'+ic('crown')+'</div>'
+      +'<div>'
+        +'<div class="miner-vip-cta-title">'+(vip&&vip.plan.id==='pro'?'Pass Mineur Pro Actif · '+vip.daysLeft+' j restant'+(vip.daysLeft>1?'s':''):'Pass Mineur Pro · Devenir Élite Or')+'</div>'
+        +'<div class="miner-vip-cta-sub">Minage ×2,0 · Plafond 15 000 F/j · 0 % frais retrait</div>'
+      +'</div>'
+    +'</div>'
+    +'<span class="miner-vip-cta-r">'+(vip&&vip.plan.id==='pro'?'Prolonger':'Activer')+ic('chevron-right')+'</span>'
+  +'</button>';
 }
 
 function liveActivityStreamHTML(u){
@@ -2533,8 +3364,7 @@ function liveActivityStreamHTML(u){
   return '<section class="card live-activity-card">'
     +'<div class="live-act-head">'
       +'<div>'
-        +'<h3>'+ic('activity')+'Activité du réseau en temps réel</h3>'
-        +'<p>Dépôts, retraits et blocs minés par la communauté</p>'
+        +'<h3>'+ic('activity')+'En direct</h3>'
       +'</div>'
       +'<div class="live-pill"><span class="live-dot-pulse"></span><b>EN DIRECT</b></div>'
     +'</div>'
@@ -2556,8 +3386,7 @@ function leaderboardHTML(u, userS){
   return '<section class="card leaderboard-card">'
     +'<div class="market-card-head">'
       +'<div>'
-        +'<h3>'+ic('trophy')+'Classement des Meilleurs Mineurs</h3>'
-        +'<p>Les plus gros producteurs de Crypto & gains de la communauté</p>'
+        +'<h3>'+ic('trophy')+'Classement</h3>'
       +'</div>'
       +'<span class="badge b-blue">'+ic('award')+'Saison en cours</span>'
     +'</div>'
@@ -2634,39 +3463,48 @@ function dailyMissionsCardHTML(u, S){
   const clicksDone = S.dayClicks || 0;
   const clicksTarget = 100;
   const clicksPct = Math.min(100, Math.round((clicksDone / clicksTarget)*100));
-  
+  const cDone = clicksDone >= clicksTarget;
+  const hasAuto = Object.values(S.auto||{}).some(v=>v>0);
+  const teamCount = Store.read().referral_relations.filter(x=>x.referrerId===u.id).length;
+
   return '<section class="card daily-quests-card">'
     +'<div class="market-card-head">'
-      +'<div>'
-        +'<h3>'+ic('target')+'Missions & Bonus Quotidiens</h3>'
-        +'<p>Accomplis tes objectifs pour remporter des Crypto bonus</p>'
-      +'</div>'
+      +'<div><h3>'+ic('target')+'Missions Quotidiennes</h3></div>'
       +'<span class="badge b-amber">'+ic('flame')+'Bonus du jour</span>'
     +'</div>'
-    +'<div class="quest-item">'
-      +'<div class="quest-ico" style="background:#FEF3C7;color:#D97706">'+ic('mouse-pointer-click')+'</div>'
-      +'<div class="quest-main">'
-        +'<div class="quest-top"><b>Effectuer 100 clics de minage</b><span class="badge '+(clicksDone>=clicksTarget?'b-green':'b-blue')+'">'+(clicksDone>=clicksTarget?'Terminé':clicksDone+' / '+clicksTarget)+'</span></div>'
-        +'<div class="progress" style="margin:6px 0 4px"><i style="width:'+clicksPct+'%"></i></div>'
-        +'<small>Récompense : <b>+500 Crypto</b></small>'
+    +'<div class="quests-grid">'
+      +'<div class="quest-card'+(cDone?' done':'')+'">'
+        +'<div class="quest-head">'
+          +'<div class="quest-ico" style="background:#FEF3C7;color:#D97706">'+ic('mouse-pointer-click')+'</div>'
+          +'<span class="badge '+(cDone?'b-green':'b-blue')+'">'+(cDone?'Terminé':clicksDone+' / '+clicksTarget)+'</span>'
+        +'</div>'
+        +'<div class="quest-title">100 clics de minage</div>'
+        +'<div class="quest-reward">+500 Crypto</div>'
+        +'<div class="progress"><i style="width:'+clicksPct+'%"></i></div>'
+        +'<button class="btn btn-primary btn-sm btn-block" onclick="go(\'crypto\')" '+(cDone?'disabled':'')+'>'+(cDone?ic('check')+'Obtenu':ic('flame')+'Miner')+'</button>'
       +'</div>'
-      +'<button class="btn btn-primary btn-sm" onclick="go(\'crypto\')" '+(clicksDone>=clicksTarget?'disabled':'')+'>'+(clicksDone>=clicksTarget?ic('check')+'Obtenu':ic('flame')+'Miner')+'</button>'
-    +'</div>'
-    +'<div class="quest-item">'
-      +'<div class="quest-ico" style="background:var(--green-bg);color:var(--green)">'+ic('bot')+'</div>'
-      +'<div class="quest-main">'
-        +'<div class="quest-top"><b>Activer au moins un auto-mineur</b><span class="badge b-blue">'+(Object.values(S.auto||{}).some(v=>v>0)?'Actif':'0 / 1')+'</span></div>'
-        +'<small style="margin-top:4px;display:block">Récompense : Rendement passif automatique même hors ligne</small>'
+
+      +'<div class="quest-card'+(hasAuto?' done':'')+'">'
+        +'<div class="quest-head">'
+          +'<div class="quest-ico" style="background:var(--green-bg);color:var(--green)">'+ic('bot')+'</div>'
+          +'<span class="badge '+(hasAuto?'b-green':'b-blue')+'">'+(hasAuto?'Actif':'0 / 1')+'</span>'
+        +'</div>'
+        +'<div class="quest-title">Activer 1 auto-mineur</div>'
+        +'<div class="quest-reward">Gains passifs 24h/24</div>'
+        +'<div class="progress"><i style="width:'+(hasAuto?100:0)+'%"></i></div>'
+        +'<button class="btn btn-outline btn-sm btn-block" onclick="go(\'crypto\')">'+ic('server')+'Voir les Rigs</button>'
       +'</div>'
-      +'<button class="btn btn-secondary btn-sm" onclick="go(\'crypto\')">'+ic('shopping-bag')+'Rigs</button>'
-    +'</div>'
-    +'<div class="quest-item">'
-      +'<div class="quest-ico" style="background:#F3E8FF;color:#9333EA">'+ic('users')+'</div>'
-      +'<div class="quest-main">'
-        +'<div class="quest-top"><b>Parrainer un ami dans ta Team</b><span class="badge b-blue">Bonus illimité</span></div>'
-        +'<small style="margin-top:4px;display:block">Récompense : <b>+1 000 Crypto</b> + commissions sur ses gains</small>'
+
+      +'<div class="quest-card">'
+        +'<div class="quest-head">'
+          +'<div class="quest-ico" style="background:#F3E8FF;color:#9333EA">'+ic('users')+'</div>'
+          +'<span class="badge b-blue">'+fmt(teamCount)+' filleul'+(teamCount>1?'s':'')+'</span>'
+        +'</div>'
+        +'<div class="quest-title">Inviter 1 ami</div>'
+        +'<div class="quest-reward">+1 000 Crypto / ami</div>'
+        +'<div class="progress"><i style="width:'+(teamCount>0?100:0)+'%"></i></div>'
+        +'<button class="btn btn-outline btn-sm btn-block" onclick="go(\'referral\')">'+ic('users')+'Inviter</button>'
       +'</div>'
-      +'<button class="btn btn-outline btn-sm" onclick="go(\'referral\')">'+ic('users')+'Inviter</button>'
     +'</div>'
   +'</section>';
 }
@@ -2680,6 +3518,76 @@ function copyRefCode(code){
   }
 }
 
+function sponsoredCardHTML(u){
+  return '<section class="card spon-card">'
+    +'<div class="market-card-head">'
+      +'<div><h3>'+ic('tv')+'Bonus Sponsorisés</h3></div>'
+      +'<span class="badge b-green">'+ic('sparkles')+'Crypto gratuite</span>'
+    +'</div>'
+    +'<div class="spon-grid">'
+      +SPONSOR_OFFERS.map(o=>{
+        const st=Sponsored.info(u.id,o.id), done=st.left<=0;
+        return '<div class="spon-item'+(done?' done':'')+'">'
+          +'<div class="spon-head">'
+            +'<div class="spon-ico" style="background:'+o.bg+';color:'+o.color+'">'+ic(o.icon)+'</div>'
+            +'<span class="badge '+(done?'b-green':'b-blue')+'">'+st.done+' / '+st.max+'</span>'
+          +'</div>'
+          +'<div class="spon-title">'+esc(o.title)+'</div>'
+          +'<div class="spon-reward">+'+fmt(o.reward)+' Crypto</div>'
+          +'<button class="btn '+(done?'btn-ghost':'btn-outline')+' btn-sm btn-block" '+(done?'disabled':'onclick="openSponsorModal(\''+o.id+'\')"')+'>'+(done?ic('check')+'Obtenu':ic('play')+'Démarrer')+'</button>'
+        +'</div>';
+      }).join('')
+    +'</div>'
+  +'</section>';
+}
+
+let _sponTimer=null;
+function openSponsorModal(id){
+  const off=SPONSOR_OFFERS.find(o=>o.id===id); if(!off) return;
+  const u=Auth.currentUser(); if(!u) return;
+  if(Sponsored.info(u.id,id).left<=0){ toast('Déjà complété !','info'); return; }
+  if(off.url && off.url!=='https://t.me/') window.open(off.url,'_blank','noopener');
+  let left=off.waitSec;
+  openModal({
+    title: esc(off.title),
+    body: '<div style="text-align:center;padding:8px 0">'
+      +'<div style="width:54px;height:54px;border-radius:16px;background:'+off.bg+';color:'+off.color+';display:flex;align-items:center;justify-content:center;margin:0 auto 12px">'+ic(off.icon)+'</div>'
+      +'<p style="font-size:13.5px;color:var(--gray);margin-bottom:14px">Patiente <b id="sponSec">'+left+' s</b> pour valider ta récompense de <b style="color:var(--green)">+'+fmt(off.reward)+' Crypto</b>.</p>'
+      +'<div class="progress" style="height:8px"><i id="sponBar" style="width:0%"></i></div>'
+      +'</div>',
+    actions: '<button class="btn btn-outline" onclick="closeModal()">Annuler</button>'
+      +'<button class="btn btn-primary" id="sponClaimBtn" disabled onclick="claimSponsorOffer(\''+id+'\')">'+ic('clock')+'Patiente ('+left+'s)</button>',
+    onClose: ()=>{ if(_sponTimer){ clearInterval(_sponTimer); _sponTimer=null; } }
+  });
+  _sponTimer=setInterval(()=>{
+    left--;
+    const sec=$('#sponSec'), bar=$('#sponBar'), btn=$('#sponClaimBtn');
+    if(!sec||!btn){ clearInterval(_sponTimer); _sponTimer=null; return; }
+    const pct=Math.min(100,Math.round(((off.waitSec-Math.max(0,left))/off.waitSec)*100));
+    if(bar) bar.style.width=pct+'%';
+    if(left<=0){
+      clearInterval(_sponTimer); _sponTimer=null;
+      sec.textContent='0 s';
+      btn.disabled=false;
+      btn.innerHTML=ic('gift')+'Réclamer +'+fmt(off.reward)+' Crypto';
+      if(window.lucide) lucide.createIcons();
+    } else {
+      sec.textContent=left+' s';
+      btn.innerHTML=ic('clock')+'Patiente ('+left+'s)';
+      if(window.lucide) lucide.createIcons();
+    }
+  },1000);
+}
+
+function claimSponsorOffer(id){
+  const u=Auth.currentUser(); if(!u) return;
+  closeModal();
+  const r=Sponsored.claim(u.id,id);
+  if(!r.ok){ toast(r.err,'warn'); return; }
+  toast('+'+fmt(r.reward)+' Crypto ajoutée !','ok','sparkles');
+  render();
+}
+
 VIEWS.home={
   active:'home',
   render(u){
@@ -2687,7 +3595,6 @@ VIEWS.home={
     const S = Clicker.load(u.id);
     const pps = Clicker.pps(Date.now());
     const hide = SafeStorage.getItem('me_hide') === '1';
-    const txs = Wallet.txs(u.id).slice(0, 5);
 
     return '<div class="home-miner-container">'
       + minerBusinessCardHTML(u, S, w, pps, hide)
@@ -2696,18 +3603,8 @@ VIEWS.home={
         + liveActivityStreamHTML(u)
         + leaderboardHTML(u, S)
       +'</div>'
-      +'<div class="grid-2 market-dashboard-grid">'
-        + dailyMissionsCardHTML(u, S)
-        +'<section class="card market-dash-list">'
-          +'<div class="market-card-head">'
-            +'<div><h3>Dernières opérations</h3><p>Transactions de ton portefeuille</p></div>'
-            +'<button class="link" onclick="go(\'wallet\')">Tout voir '+ic('chevron-right')+'</button>'
-          +'</div>'
-          +'<div class="scroll-list home-tx-scroll">'
-            +(txs.length ? txs.map(activityRow).join('') : emptyState('history','Aucune opération','Tes gains de minage, conversions et retraits apparaîtront ici.'))
-          +'</div>'
-        +'</section>'
-      +'</div>'
+      + dailyMissionsCardHTML(u, S)
+      + sponsoredCardHTML(u)
     +'</div>';
   },
   mount(u){
@@ -2739,7 +3636,7 @@ VIEWS.home={
    ================================================================ */
 let _ckTab='up', _ckTimer=null, _ckN=0, _ckSig='', _ckBoostSig='', _ckLastSave=0;
 const ckReduce=()=>document.documentElement.classList.contains('reduce-motion')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-const CK_TABS=[['up','Rigs & Améliorations','trending-up'],['auto','Auto-mineurs','bot'],['boost','Boosts de hachage','flame']];
+const CK_TABS=[['up','Améliorations','trending-up'],['auto','Auto-mineurs','bot'],['boost','Boosts','flame'],['vip','Pass VIP','crown']];
 
 VIEWS.crypto={
   active:'crypto',
@@ -2919,18 +3816,69 @@ function ckRenderShop(){
   const S=Clicker.S, now=Date.now();
   let h='';
   if(_ckTab==='up'){
-    h=CK_UPG.map(d=>{
-      const l=S.up[d.id], max=l>=d.max, c=Clicker.upCost(d.id);
-      return '<div class="ck-item"><div class="ck-ico">'+ic(d.icon)+'</div><div class="ck-body"><div class="ck-name">'+d.name+'<span class="badge '+(max?'b-green':'b-blue')+'">'+(max?'MAX':'Niv. '+l+'/'+d.max)+'</span></div><div class="ck-desc">'+d.desc+'</div><div class="ck-eff"><span>'+d.eff(l)+'</span>'+(max?'':ic('arrow-right')+'<b>'+d.eff(l+1)+'</b>')+'</div></div>'
-        +(max?'':'<button class="btn btn-primary btn-sm ck-buy" data-cost="'+c+'" '+(S.points<c?'disabled':'')+' onclick="ckBuy(\'up\',\''+d.id+'\')">'+ic('gem')+ckFmt(c)+'</button>')+'</div>';
-    }).join('');
+    h='<div class="ck-note">'+ic('info')+'<span><b>Améliorations :</b> Multi-threads, Vitesse du Bus et Scanner de Blocs Rares sont déblocables à <b>1 000 F (CLI)</b>, puis améliorables en Crypto.</span></div>'
+      +CK_UPG.map(d=>{
+        const un=Clicker.upUnlocked(d.id);
+        if(!un){
+          return '<div class="ck-item ck-item-locked-cli">'
+            +'<div class="ck-ico ck-ico-b">'+ic(d.icon)+'</div>'
+            +'<div class="ck-body">'
+              +'<div class="ck-name">'+esc(d.name)+'<span class="badge b-amber">'+ic('lock')+'Déblocable en CLI</span></div>'
+              +'<div class="ck-desc">'+esc(d.desc)+'</div>'
+              +'<div class="ck-eff"><span>Niv. 1 : <b>'+d.eff(1)+'</b></span><span style="color:var(--gray)">· Déblocage : <b>'+fmt(d.cliUnlock)+' CLI</b> ('+fmt(d.cliUnlock)+' F)</span></div>'
+            +'</div>'
+            +'<button class="btn btn-secondary btn-sm ck-buy" onclick="ckUnlockItem(\'up\',\''+d.id+'\')">'+ic('wallet')+'Débloquer ('+fmt(d.cliUnlock)+' F)</button>'
+          +'</div>';
+        }
+        const l=S.up[d.id], max=l>=d.max, c=Clicker.upCost(d.id);
+        return '<div class="ck-item"><div class="ck-ico">'+ic(d.icon)+'</div><div class="ck-body"><div class="ck-name">'+esc(d.name)+'<span class="badge '+(max?'b-green':'b-blue')+'">'+(max?'MAX':'Niv. '+l+'/'+d.max)+'</span>'+(d.cliUnlock?'<span class="badge b-green" style="font-size:10px">'+ic('check')+'Débloqué</span>':'')+'</div><div class="ck-desc">'+esc(d.desc)+'</div><div class="ck-eff"><span>'+d.eff(l)+'</span>'+(max?'':ic('arrow-right')+'<b>'+d.eff(l+1)+'</b>')+'</div></div>'
+          +(max?'':'<button class="btn btn-primary btn-sm ck-buy" data-cost="'+c+'" '+(S.points<c?'disabled':'')+' onclick="ckBuy(\'up\',\''+d.id+'\')">'+ic('gem')+ckFmt(c)+'</button>')+'</div>';
+      }).join('');
   } else if(_ckTab==='auto'){
-    h='<div class="ck-note">'+ic('info')+'<span>Les auto-mineurs extraient de la crypto même en ton absence. Ils se débloquent avec ta <b>production cumulée</b>.</span></div>'
-      +CK_AUTO.map(d=>{
-        const n=S.auto[d.id], un=Clicker.autoUnlocked(d.id), c=Clicker.autoCost(d.id), mult=(1+0.1*S.up.speed)*Clicker.multG();
-        if(!un) return '<div class="ck-item locked"><div class="ck-ico">'+ic('lock')+'</div><div class="ck-body"><div class="ck-name">'+d.name+'<span class="badge b-gray">'+ic('lock')+'Verrouillé</span></div><div class="ck-desc">Se débloque à '+ckFmt(d.unlock)+' Crypto cumulées.</div><div class="progress" style="margin-top:8px"><i style="width:'+Math.min(100,S.lifetime/d.unlock*100)+'%"></i></div></div></div>';
-        return '<div class="ck-item"><div class="ck-ico">'+ic(d.icon)+'</div><div class="ck-body"><div class="ck-name">'+d.name+'<span class="badge b-blue">×'+n+'</span></div><div class="ck-desc">'+d.desc+'</div><div class="ck-eff"><span>'+ckRate(d.rate*mult)+' Crypto/s chacun</span>'+(n?'<b>= '+ckRate(d.rate*mult*n)+' Crypto/s</b>':'')+'</div></div>'
-          +'<button class="btn btn-primary btn-sm ck-buy" data-cost="'+c+'" '+(S.points<c?'disabled':'')+' onclick="ckBuy(\'auto\',\''+d.id+'\')">'+ic('gem')+ckFmt(c)+'</button></div>';
+    const u = Auth.currentUser();
+    const w = u ? Wallet.get(u.id) : { balance: 0 };
+    h = '<div class="ck-note">' + ic('info') + '<span><b>Matériel & Auto-mineurs :</b> Le Rig GPU (1 000 F), Serveur ASIC (2 000 F) et Ferme Quantique (3 000 F) sont déblocables en <b>CLI (F CFA)</b>. Une fois débloqués, toutes leurs améliorations se font en <b>Crypto minée</b> !</span></div>'
+      + CK_AUTO.map(d => {
+        const n = S.auto[d.id] || 0;
+        const un = Clicker.autoUnlocked(d.id);
+        const mult = (1 + 0.1 * Clicker.upLvl('speed')) * Clicker.multG();
+        const curRate = ckRate(d.rate * mult);
+        const totalRate = n ? ckRate(d.rate * mult * n) : '0';
+
+        if(!un){
+          return '<div class="ck-item ck-item-locked-cli">'
+            + '<div class="ck-ico ck-ico-b">' + ic(d.icon) + '</div>'
+            + '<div class="ck-body">'
+              + '<div class="ck-name">' + esc(d.name) + '<span class="badge b-amber">' + ic('lock') + 'Déblocable en CLI</span></div>'
+              + '<div class="ck-desc">' + esc(d.desc) + '</div>'
+              + '<div class="ck-eff">'
+                + '<span>Production : <b>+' + curRate + ' Crypto/s</b></span>'
+                + '<span style="color:var(--gray)">· Déblocage : <b>' + fmt(d.cliUnlock) + ' CLI</b> (' + fmt(d.cliUnlock) + ' F)</span>'
+              + '</div>'
+            + '</div>'
+            + '<button class="btn btn-secondary btn-sm ck-buy" onclick="ckUnlockHardware(\'' + d.id + '\')">'
+              + ic('wallet') + 'Débloquer (' + fmt(d.cliUnlock) + ' F)'
+            + '</button>'
+          + '</div>';
+        }
+
+        const c = Clicker.autoCost(d.id);
+        const canBuy = S.points >= c;
+        return '<div class="ck-item">'
+          + '<div class="ck-ico">' + ic(d.icon) + '</div>'
+          + '<div class="ck-body">'
+            + '<div class="ck-name">' + esc(d.name) + '<span class="badge b-blue">Niv. ' + n + '</span><span class="badge b-green" style="font-size:10px">' + ic('check') + 'Débloqué</span></div>'
+            + '<div class="ck-desc">' + esc(d.desc) + '</div>'
+            + '<div class="ck-eff">'
+              + '<span>' + curRate + ' Crypto/s / unité</span>'
+              + (n ? '<b>= ' + totalRate + ' Crypto/s</b>' : '')
+              + '<span style="color:var(--muted)">· Amélioration en Crypto</span>'
+            + '</div>'
+          + '</div>'
+          + '<button class="btn btn-primary btn-sm ck-buy" data-cost="' + c + '" ' + (canBuy ? '' : 'disabled') + ' onclick="ckBuy(\'auto\',\'' + d.id + '\')">'
+            + ic('gem') + ckFmt(c) + ' Crypto'
+          + '</button>'
+        + '</div>';
       }).join('');
   } else if(_ckTab==='boost'){
     h='<div class="ck-note">'+ic('info')+'<span>Les boosts durent 30 secondes puis se rechargent. Leur coût s’adapte à ton débit de calcul.</span></div>'
@@ -2941,9 +3889,79 @@ function ckRenderShop(){
         return '<div class="ck-item"><div class="ck-ico ck-ico-b">'+ic(d.icon)+'</div><div class="ck-body"><div class="ck-name">'+d.name+'</div><div class="ck-desc">'+d.desc+'</div><div class="ck-eff">'+sub+'</div></div>'
           +'<button class="btn btn-primary btn-sm ck-buy" data-cost="'+c+'" '+(lock?'data-lock="1" disabled':(S.points<c?'disabled':''))+' onclick="ckBuy(\'boost\',\''+d.id+'\')">'+ic(lock?'timer':'zap')+(lock?'En recharge':ic('gem')+ckFmt(c))+'</button></div>';
       }).join('');
+  } else if(_ckTab==='vip'){
+    const u=Auth.currentUser(), cur=u?VIP.get(u.id):null;
+    const ordered=[...VIP_PLANS].sort((a,b)=>a.id==='pro'?-1:1);
+    h='<div class="vip-list">'
+      +'<div class="vip-hero">'
+        +'<div class="vip-hero-l">'
+          +'<div class="vip-hero-ico">'+ic('crown')+'</div>'
+          +'<div>'
+            +'<div class="vip-hero-eyebrow">Club Élite Clicash</div>'
+            +'<div class="vip-hero-title">'+(cur?esc(cur.plan.name)+' actif · '+cur.daysLeft+' j restant'+(cur.daysLeft>1?'s':''):'Passe en mode Golden · Gains ×2 & 0 % frais')+'</div>'
+          +'</div>'
+        +'</div>'
+        +'<span class="vip-hero-pill">'+(cur?'👑 Statut Actif':'★ Accès VIP Or')+'</span>'
+      +'</div>'
+      +ordered.map(p=>{
+        const isPro=p.id==='pro', isAct=cur&&cur.plan.id===p.id;
+        return '<div'+(isPro?' id="vipProCard"':'')+' class="vip-plan'+(isPro?' pro':'')+(isAct?' active':'')+'">'
+          +'<div class="vip-plan-head">'
+            +'<div class="vip-head-l">'
+              +'<div class="vip-crown-ico">'+ic(isPro?'crown':'sparkles')+'</div>'
+              +'<div style="min-width:0">'
+                +'<div class="vip-plan-name">'+esc(p.name)
+                  +(isPro?'<span class="vip-badge-elite">'+ic('star')+'Recommandé</span>':'')
+                  +(isAct?'<span class="badge b-amber">Actif · '+cur.daysLeft+' j</span>':'')
+                +'</div>'
+                +'<div class="vip-plan-sub">'+esc(p.sub)+'</div>'
+              +'</div>'
+            +'</div>'
+            +'<div class="vip-price">'
+              +'<div class="vip-price-val">'+fmt(p.cost)+' F</div>'
+              +'<div class="vip-price-dur">'+fmt(p.cost)+' CLI · '+p.days+' j</div>'
+            +'</div>'
+          +'</div>'
+          +'<div class="vip-perks">'+p.perks.map(k=>'<div class="vip-perk">'+ic(k.i)+'<span>'+esc(k.t)+'</span></div>').join('')+'</div>'
+          +'<button class="btn '+(isPro?'btn-gold':'btn-champagne')+' btn-block" onclick="ckBuyVip(\''+p.id+'\')">'
+            +ic(isPro?'crown':'sparkles')+(isAct?'Prolonger '+esc(p.name)+' ('+fmt(p.cost)+' F)':'Activer '+esc(p.name)+' ('+fmt(p.cost)+' F)')
+          +'</button>'
+        +'</div>';
+      }).join('')
+    +'</div>';
   }
   el.innerHTML=h;
   if(window.lucide) lucide.createIcons();
+}
+
+function ckBuyVip(planId){
+  const p=VIP_PLANS.find(x=>x.id===planId); if(!p) return;
+  const u=Auth.currentUser(); if(!u) return;
+  const w=Wallet.get(u.id), isPro=p.id==='pro';
+  if(w.balance<p.cost){
+    openModal({
+      title:'Solde CLI insuffisant',
+      body:'<p style="font-size:13.5px;color:var(--gray)">Le <b>'+esc(p.name)+'</b> coûte <b>'+fmt(p.cost)+' CLI ('+fmt(p.cost)+' F)</b>. Solde actuel : <b>'+fmt(w.balance)+' CLI</b>.</p>',
+      actions:'<button class="btn btn-outline" onclick="closeModal()">Fermer</button><button class="btn btn-secondary" onclick="closeModal();go(\'convert\')">Convertir</button><button class="btn '+(isPro?'btn-gold':'btn-primary')+'" onclick="closeModal();go(\'withdraw\')">Dépôt</button>'
+    });
+    return;
+  }
+  openModal({
+    title:'Activer '+esc(p.name)+' ?',
+    body:'<p style="font-size:13.5px;color:var(--gray)">Débloque tes avantages Golden pendant <b>'+p.days+' jours</b> dès maintenant.</p>'
+      +'<div class="card" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid rgba(217,119,6,.35);margin:12px 0;padding:12px;color:#451A03">'
+      +'<div style="display:flex;justify-content:space-between;font-size:13px"><span>Prix :</span><b>'+fmt(p.cost)+' CLI</b></div>'
+      +'<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px"><span>Solde après achat :</span><b style="color:#B45309">'+fmt(w.balance-p.cost)+' CLI</b></div></div>',
+    actions:'<button class="btn btn-outline" onclick="closeModal()">Annuler</button><button class="btn '+(isPro?'btn-gold':'btn-champagne')+'" onclick="confirmBuyVip(\''+planId+'\')">'+ic('crown')+'Confirmer</button>'
+  });
+}
+function confirmBuyVip(planId){
+  closeModal();
+  const r=VIP.buy(planId);
+  if(!r.ok){ toast(r.err,'warn'); return; }
+  ckUpdate(true); ckRenderShop();
+  if(typeof updateTopBalance==='function') updateTopBalance();
+  toast('👑 '+r.plan.name+' activé !','ok','crown');
 }
 
 function ckBuy(kind,id){
@@ -2952,6 +3970,62 @@ function ckBuy(kind,id){
   ckUpdate(true);
   ckRenderShop();
   toast(kind==='boost'?'Boost activé !':(kind==='auto'?'Auto-mineur acquis':'Amélioration acquise'),'ok','check-circle-2');
+}
+
+function ckUnlockHardware(id){ ckUnlockItem('auto', id); }
+
+function ckUnlockItem(kind, id){
+  const isUp = kind === 'up';
+  const d = (isUp ? CK_UPG : CK_AUTO).find(x => x.id === id);
+  if(!d) return;
+  const u = Auth.currentUser();
+  if(!u){ go('welcome'); return; }
+  const w = Wallet.get(u.id);
+  const cost = d.cliUnlock;
+
+  if(w.balance < cost){
+    openModal({
+      title: 'Solde CLI insuffisant',
+      body: '<div style="text-align:center;padding:10px 0">'
+        +'<div style="width:52px;height:52px;border-radius:50%;background:var(--amber-bg);color:var(--amber);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">'+ic('wallet')+'</div>'
+        +'<h4 style="margin:0 0 8px;font-size:16px">Il te manque '+fmt(cost - w.balance)+' CLI</h4>'
+        +'<p style="font-size:13px;color:var(--gray);line-height:1.5">Le déblocage de <b>'+esc(d.name)+'</b> nécessite <b>'+fmt(cost)+' CLI (F CFA)</b>. Solde actuel : <b>'+fmt(w.balance)+' CLI</b>.</p>'
+        +'</div>',
+      actions: '<button class="btn btn-outline" onclick="closeModal()">Fermer</button>'
+        +'<button class="btn btn-secondary" onclick="closeModal();go(\'convert\')">'+ic('repeat')+'Convertir</button>'
+        +'<button class="btn btn-primary" onclick="closeModal();go(\'withdraw\')">'+ic('plus')+'Dépôt</button>'
+    });
+    return;
+  }
+
+  const effectTxt = isUp
+    ? 'Active immédiatement le niveau 1 : <b>' + d.eff(1) + '</b>.'
+    : 'Ce matériel produira automatiquement <b>+' + ckRate(d.rate) + ' Crypto/s</b> en continu.';
+
+  openModal({
+    title: 'Débloquer ' + esc(d.name) + ' ?',
+    body: '<p style="font-size:13.5px;color:var(--gray)">' + effectTxt + '</p>'
+      +'<div class="card" style="background:var(--tint);border:1px solid var(--bd);margin:12px 0;padding:12px 14px">'
+        +'<div style="display:flex;justify-content:space-between;font-size:13px"><span>Frais de déblocage :</span><b>'+fmt(cost)+' CLI ('+fmt(cost)+' FCFA)</b></div>'
+        +'<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px"><span>Solde après achat :</span><b style="color:var(--green)">'+fmt(w.balance - cost)+' CLI</b></div>'
+      +'</div>'
+      +'<p style="font-size:12px;color:var(--muted)">Les améliorations suivantes s’effectuent en <b>Crypto minée</b>.</p>',
+    actions: '<button class="btn btn-outline" onclick="closeModal()">Annuler</button>'
+      +'<button class="btn btn-primary" onclick="confirmUnlockItem(\''+kind+'\',\''+id+'\')">'+ic('check')+'Débloquer ('+fmt(cost)+' CLI)</button>'
+  });
+}
+
+function confirmUnlockItem(kind, id){
+  closeModal();
+  const res = Clicker.unlockWithCli(id, kind);
+  if(!res.ok){
+    toast(res.err, 'warn', 'alert-circle');
+    return;
+  }
+  ckUpdate(true);
+  ckRenderShop();
+  if(typeof updateTopBalance === 'function') updateTopBalance();
+  toast('🎉 ' + res.item.name + ' débloqué avec succès !', 'ok', 'check-circle-2');
 }
 
 function ckHelp(){
@@ -2978,126 +4052,85 @@ VIEWS.convert={
     const S = Clicker.load(u.id);
     const convertibleFCFA = Clicker.convertible();
     const doneToday = Clicker.todayConverted();
-    const cap = CONFIG.GAME_DAILY_CAP || 5000;
+    const cap = Clicker.dailyCap();
     const remainingToday = Clicker.remainingToday();
     const capPct = Math.min(100, Math.round((doneToday / cap)*100));
     const txs = Wallet.txs(u.id).filter(t=>t.type==='conversion'||t.type==='jeu'||(t.label&&t.label.includes('Conversion'))).slice(0, 6);
 
     return '<div class="conv-page-wrap">'
-      +'<div class="sec-head" style="margin-top:0">'
-        +'<div>'
-          +'<h2>'+ic('repeat')+'Convertir mes Crypto en FCFA</h2>'
-          +'<p style="color:var(--gray);font-size:13px;margin:3px 0 0">Échange instantané de tes gains de minage vers ton portefeuille Clicash</p>'
+      +'<div class="conv-head">'
+        +'<div class="conv-head-left">'
+          +'<h2>'+ic('repeat')+'Convertir</h2>'
+          +'<span class="conv-rate-pill">'+ic('zap')+'1 000 Crypto = 1 F · 0 frais</span>'
         +'</div>'
-        +'<button class="btn btn-ghost btn-sm" onclick="go(\'crypto\')">'+ic('flame')+'Aller miner</button>'
+        +'<button class="btn btn-ghost btn-sm" onclick="go(\'crypto\')">'+ic('flame')+'Miner</button>'
       +'</div>'
 
-      +'<div class="card conv-rate-hero">'
-        +'<div class="crh-main">'
-          +'<div class="crh-badge">'+ic('award')+'Taux Garanti Clicash</div>'
-          +'<div class="crh-title">1 000 Crypto = <b>1 FCFA (1 CLI)</b></div>'
-          +'<p>Les gains convertis sont crédités immédiatement sur ton portefeuille et retirables par T-Money & Flooz sans frais.</p>'
-        +'</div>'
-        +'<div class="crh-tag">'+ic('badge-check')+'Instantané</div>'
-      +'</div>'
-
-      +'<div class="grid-2 conv-balances-grid" style="margin:16px 0">'
-        +'<div class="card conv-bal-tile">'
-          +'<div class="cbt-ico" style="background:#FEF3C7;color:#D97706">'+ic('gem')+'</div>'
-          +'<div class="cbt-info">'
-            +'<small>Crypto disponible au minage</small>'
-            +'<b>'+ckFmt(S.points)+' <span class="unit">Crypto</span></b>'
-            +'<span>Valeur : ~ '+fmt(convertibleFCFA)+' FCFA</span>'
+      +'<section class="card conv-swap-card">'
+        +'<div class="conv-bal-strip">'
+          +'<div class="conv-bal-pill">'
+            +'<div class="ico" style="background:#FEF3C7;color:#D97706">'+ic('gem')+'</div>'
+            +'<div><small>Crypto disponible</small><b>'+ckFmt(S.points)+'</b></div>'
+          +'</div>'
+          +'<div class="conv-bal-pill">'
+            +'<div class="ico" style="background:var(--green-bg);color:var(--green)">'+ic('wallet')+'</div>'
+            +'<div><small>Portefeuille</small><b>'+fmt(w.balance)+' F</b></div>'
           +'</div>'
         +'</div>'
-        +'<div class="card conv-bal-tile">'
-          +'<div class="cbt-ico" style="background:var(--green-bg);color:var(--green)">'+ic('wallet')+'</div>'
-          +'<div class="cbt-info">'
-            +'<small>Solde actuel de ton portefeuille</small>'
-            +'<b>'+fmt(w.balance)+' <span class="unit">FCFA</span></b>'
-            +'<span>Disponible pour retrait immédiat</span>'
-          +'</div>'
-        +'</div>'
-      +'</div>'
 
-      +'<div class="grid-2 conv-layout-grid">'
-        +'<section class="card conv-form-card">'
-          +'<div class="market-card-head">'
-            +'<div><h3>Calculateur d’échange</h3><p>Saisis le montant à convertir</p></div>'
-            +'<span class="badge b-green">'+ic('zap')+'Sans frais</span>'
-          +'</div>'
-
-          +'<div class="conv-quick-row">'
-            +'<span class="conv-quick-label">Montants rapides :</span>'
-            +'<button type="button" class="chip" onclick="convQuick(0.25)">25 %</button>'
-            +'<button type="button" class="chip" onclick="convQuick(0.50)">50 %</button>'
-            +'<button type="button" class="chip" onclick="convQuick(0.75)">75 %</button>'
-            +'<button type="button" class="chip active" onclick="convQuick(1.00)">Maximum ('+fmt(Math.min(convertibleFCFA, remainingToday))+' F)</button>'
-          +'</div>'
-
-          +'<div class="conv-fields">'
-            +'<div class="field">'
-              +'<label for="convAmtCrypto">Crypto à dépenser</label>'
-              +'<div class="conv-input-wrap">'
-                +'<input class="input" id="convAmtCrypto" type="number" inputmode="numeric" placeholder="Ex: 50000" oninput="convSyncFromCrypto()">'
-                +'<span class="conv-input-unit">'+ic('gem')+'Crypto</span>'
+        +'<div class="conv-boxes">'
+          +'<div class="conv-box">'
+            +'<div class="conv-box-top">'
+              +'<label for="convAmtCrypto">Vous envoyez</label>'
+              +'<div class="conv-pct-row">'
+                +'<button type="button" class="conv-pct-chip" onclick="convQuick(0.25,this)">25%</button>'
+                +'<button type="button" class="conv-pct-chip" onclick="convQuick(0.50,this)">50%</button>'
+                +'<button type="button" class="conv-pct-chip" onclick="convQuick(1.00,this)">Max ('+fmt(Math.min(convertibleFCFA, remainingToday))+' F)</button>'
               +'</div>'
             +'</div>'
-
-            +'<div class="conv-divider">'
-              +'<div class="conv-div-line"></div>'
-              +'<div class="conv-div-circle">'+ic('arrow-down')+'</div>'
-              +'<div class="conv-div-line"></div>'
-            +'</div>'
-
-            +'<div class="field">'
-              +'<label for="convAmtFcfa">FCFA reçus sur ton portefeuille</label>'
-              +'<div class="conv-input-wrap">'
-                +'<input class="input" id="convAmtFcfa" type="number" inputmode="numeric" placeholder="Ex: 50" oninput="convSyncFromFcfa()">'
-                +'<span class="conv-input-unit">'+ic('wallet')+'FCFA</span>'
-              +'</div>'
+            +'<div class="conv-box-row">'
+              +'<input id="convAmtCrypto" type="number" inputmode="numeric" placeholder="0" oninput="convSyncFromCrypto()">'
+              +'<span class="conv-unit-pill">'+ic('gem')+'Crypto</span>'
             +'</div>'
           +'</div>'
 
-          +'<div class="conv-cap-wrap">'
-            +'<div class="ck-cap-top">'
-              +'<span>Plafond quotidien de conversion</span>'
-              +'<b>'+fmt(doneToday)+' / '+fmt(cap)+' FCFA</b>'
+          +'<div class="conv-swap-arrow">'+ic('arrow-down')+'</div>'
+
+          +'<div class="conv-box">'
+            +'<div class="conv-box-top">'
+              +'<label for="convAmtFcfa">Vous recevez</label>'
+              +'<span class="badge b-green" style="font-size:10.5px">'+ic('badge-check')+'Instantané</span>'
             +'</div>'
-            +'<div class="progress" style="margin:6px 0 4px"><i style="width:'+capPct+'%"></i></div>'
-            +'<small style="color:var(--gray)">Restant possible aujourd’hui : <b>'+fmt(remainingToday)+' FCFA</b></small>'
+            +'<div class="conv-box-row">'
+              +'<input id="convAmtFcfa" type="number" inputmode="numeric" placeholder="0" style="color:var(--green)" oninput="convSyncFromFcfa()">'
+              +'<span class="conv-unit-pill">'+ic('wallet')+'FCFA</span>'
+            +'</div>'
           +'</div>'
-
-          +'<div class="conv-hint-box" id="convHintBox"></div>'
-
-          +'<button class="btn btn-primary btn-lg btn-block" id="btnDoConvert" onclick="doSubmitConversion()" style="margin-top:14px">'
-            +ic('repeat')+'Convertir en FCFA instantanément'
-          +'</button>'
-        +'</section>'
-
-        +'<div class="conv-side-col">'
-          +'<section class="card conv-history-card">'
-            +'<div class="market-card-head">'
-              +'<div><h3>Historique des conversions</h3><p>Tes échanges récents</p></div>'
-            +'</div>'
-            +'<div class="scroll-list home-tx-scroll" style="max-height:260px">'
-              +(txs.length ? txs.map(activityRow).join('') : emptyState('repeat','Aucune conversion','Tes futures conversions de crypto vers ton portefeuille apparaîtront ici.'))
-            +'</div>'
-          +'</section>'
-
-          +'<section class="card conv-faq-card" style="margin-top:16px">'
-            +'<div class="market-card-head"><div><h3>'+ic('help-circle')+'Questions fréquentes</h3></div></div>'
-            +'<div class="conv-faq-item">'
-              +'<b>'+ic('check')+'Combien de temps prend la conversion ?</b>'
-              +'<p>Elle est immédiate ! Les FCFA arrivent immédiatement sur ton solde portefeuille Clicash.</p>'
-            +'</div>'
-            +'<div class="conv-faq-item">'
-              +'<b>'+ic('landmark')+'Comment retirer mon argent ?</b>'
-              +'<p>Dès que ton solde est crédité, rends-toi sur l’onglet <b>Dépôt/Retrait</b> pour demander un virement T-Money ou Flooz.</p>'
-            +'</div>'
-          +'</section>'
         +'</div>'
-      +'</div>'
+
+        +'<div class="conv-cap-wrap">'
+          +'<div class="ck-cap-top">'
+            +'<span>Plafond du jour</span>'
+            +'<b>'+fmt(doneToday)+' / '+fmt(cap)+' F</b>'
+          +'</div>'
+          +'<div class="progress" style="margin:6px 0 0"><i style="width:'+capPct+'%"></i></div>'
+        +'</div>'
+
+        +'<div class="conv-hint-box" id="convHintBox"></div>'
+
+        +'<button class="btn btn-primary btn-lg btn-block" id="btnDoConvert" onclick="doSubmitConversion()" style="margin-top:14px">'
+          +ic('repeat')+'Convertir maintenant'
+        +'</button>'
+      +'</section>'
+
+      +'<section class="card conv-hist-card">'
+        +'<div class="market-card-head">'
+          +'<div><h3>Historique</h3></div>'
+        +'</div>'
+        +'<div class="scroll-list home-tx-scroll" style="max-height:240px">'
+          +(txs.length ? txs.map(activityRow).join('') : emptyState('repeat','Aucune conversion','Tes échanges apparaîtront ici.'))
+        +'</div>'
+      +'</section>'
     +'</div>';
   },
   mount(u){
@@ -3105,7 +4138,9 @@ VIEWS.convert={
   }
 };
 
-function convQuick(ratio){
+function convQuick(ratio, el){
+  $$('.conv-pct-chip').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
   const S = Clicker.load(Auth.currentUser().id);
   const convertibleFCFA = Clicker.convertible();
   const remainingToday = Clicker.remainingToday();
@@ -3161,23 +4196,27 @@ function convValidate(){
     hBox.className = 'conv-hint-box bad';
     hBox.innerHTML = ic('alert-circle') + 'Saisis un nombre entier de FCFA (minimum 1 FCFA = 1 000 Crypto).';
     btn.disabled = true;
+    if(window.lucide) lucide.createIcons();
     return;
   }
   if(n > convertible){
     hBox.className = 'conv-hint-box bad';
     hBox.innerHTML = ic('alert-circle') + 'Crypto insuffisante : il te manque ' + ckFmt((n - convertible)*CK_CFG.RATE) + ' Crypto.';
     btn.disabled = true;
+    if(window.lucide) lucide.createIcons();
     return;
   }
   if(n > left){
     hBox.className = 'conv-hint-box bad';
     hBox.innerHTML = ic('alert-circle') + 'Plafond quotidien : il te reste ' + fmt(left) + ' FCFA convertible(s) aujourd’hui.';
     btn.disabled = true;
+    if(window.lucide) lucide.createIcons();
     return;
   }
   hBox.className = 'conv-hint-box ok';
   hBox.innerHTML = ic('check-circle-2') + 'Tu recevras <b>+' + fmt(n) + ' FCFA</b> crédités immédiatement sur ton portefeuille.';
   btn.disabled = false;
+  if(window.lucide) lucide.createIcons();
 }
 
 function doSubmitConversion(){
@@ -3197,6 +4236,290 @@ function doSubmitConversion(){
   if(navigator.vibrate) try{ navigator.vibrate([20, 60, 20]); }catch(_){}
   if(typeof updateTopBalance === 'function') updateTopBalance();
   route();
+}
+
+/* ================================================================
+   PAGE ROUE DE LA FORTUNE 3D
+   ================================================================ */
+let _wheelDeg=0, _wheelSpinning=false;
+function wheelBulbsHTML(){
+  let b=''; const count=16;
+  for(let i=0;i<count;i++){
+    const ang=(i*360/count);
+    b+='<span class="wheel-bulb-arm" style="transform:rotate('+ang+'deg)"><span class="wheel-bulb"></span></span>';
+  }
+  return b;
+}
+function wheelPointerSvgHTML(){
+  return '<svg class="wheel-pointer3d" viewBox="0 0 40 48" aria-hidden="true">'
+    +'<defs><linearGradient id="wpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#92400E"/></linearGradient>'
+    +'<linearGradient id="wpR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="#991B1B"/></linearGradient></defs>'
+    +'<path d="M20 46 L5 14 A15 15 0 1 1 35 14 Z" fill="url(#wpG)" stroke="#FEF3C7" stroke-width="2"/>'
+    +'<path d="M20 40 L9 16 A11 11 0 1 1 31 16 Z" fill="url(#wpR)"/>'
+    +'<circle cx="20" cy="14" r="5" fill="#FEF3C7"/>'
+  +'</svg>';
+}
+VIEWS.wheel={
+  active:'wheel',
+  render(u){
+    const free=Wheel.freeLeft(u.id);
+    const w=Wallet.get(u.id);
+    const uniqueLots=[]; const seen=new Set();
+    WHEEL_SEGMENTS.forEach(s=>{ if(!seen.has(s.label)){ seen.add(s.label); uniqueLots.push(s); } });
+    return '<div class="sec-head" style="margin-top:0"><h2>'+ic('clover')+'Roue de la Fortune 3D</h2>'
+      +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+        +'<button class="btn btn-champagne btn-sm" onclick="go(\'chests\')">'+ic('gift')+'Coffres Mystères</button>'
+        +'<span class="badge b-blue">'+ic('wallet')+fmt(w.balance)+' CLI</span>'
+      +'</div></div>'
+      +'<div class="wheel-grid">'
+        +'<section class="card wheel-stage3d" id="wheelStage">'
+          +'<div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px;flex-wrap:wrap;gap:8px">'
+            +'<div style="text-align:left"><span style="font-size:10.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#FBBF24">Roue Royale 3D</span><h3 style="font-size:18px;margin:2px 0 0;color:#FEF3C7">'+ic('sparkles')+' Tente ta chance</h3></div>'
+            +'<span class="badge '+(free>0?'b-amber':'b-gray')+'">'+(free>0?free+' tour gratuit':fmt(WHEEL_COST)+' CLI / tour')+'</span>'
+          +'</div>'
+          +'<div class="wheel-3d-pedestal">'
+            +'<div class="wheel-3d-shadow"></div>'
+            +wheelPointerSvgHTML()
+            +'<div class="wheel-bezel3d">'
+              +'<div class="wheel-bulbs">'+wheelBulbsHTML()+'</div>'
+              +'<div class="wheel-inner-disk">'
+                +'<canvas class="wheel-canvas" id="wheelCanvas" width="340" height="340" style="transform:rotate('+_wheelDeg+'deg)"></canvas>'
+                +'<div class="wheel-gloss"></div>'
+                +'<div class="wheel-hub3d">'+ic('crown')+'</div>'
+              +'</div>'
+            +'</div>'
+          +'</div>'
+          +'<div class="wheel-btns">'
+            +(free>0
+              ? '<button class="btn btn-gold btn-lg btn-block" id="btnWheelSpin" onclick="wheelSpinAction(false)">'+ic('play')+'Lancer gratuitement ('+free+')</button>'
+              : '<button class="btn btn-gold btn-lg btn-block" id="btnWheelSpin" onclick="wheelSpinAction(true)">'+ic('sparkles')+'Tourner la Roue ('+fmt(WHEEL_COST)+' CLI)</button>')
+            +(free>0?'<button class="btn btn-outline btn-sm btn-block" style="background:rgba(255,255,255,.08);color:#FEF3C7;border-color:rgba(251,191,36,.35)" onclick="wheelSpinAction(true)">'+ic('zap')+'Tour bonus ('+fmt(WHEEL_COST)+' CLI)</button>':'')
+          +'</div>'
+        +'</section>'
+
+        +'<section class="card" style="padding:20px;border-radius:22px">'
+          +'<div class="market-card-head" style="margin-bottom:10px"><div><h3>'+ic('award')+'Lots & Règles</h3><p style="font-size:12px;color:var(--gray);margin:2px 0 0">Chaque lancer tombe sur un gain immédiat ou une case Pas de chance.</p></div></div>'
+          +'<div class="wheel-lots">'
+            +uniqueLots.map(s=>'<div class="wheel-lot">'
+              +'<div style="display:flex;align-items:center;gap:8px;min-width:0"><span class="wheel-lot-dot" style="background:'+s.color+'"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(s.label)+'</span></div>'
+              +'<span class="badge '+(s.type==='none'?'b-gray':(s.type==='cli'?'b-amber':'b-green'))+'">'+(s.type==='none'?'0 F':(s.type==='boost'?'×2':'Gain'))+'</span>'
+            +'</div>').join('')
+          +'</div>'
+          +'<div class="info-strip" style="margin-top:14px">'+ic('crown')+'<span><b>Pass Mineur Pro</b> t’offre <b>+1 tour gratuit chaque jour</b> en plus de ton lancer quotidien.</span></div>'
+          +'<button class="btn btn-champagne btn-block" style="margin-top:12px" onclick="go(\'chests\')">'+ic('gift')+'Découvrir les Coffres Mystères'+ic('chevron-right')+'</button>'
+        +'</section>'
+      +'</div>';
+  },
+  mount(){
+    _wheelSpinning=false;
+    drawWheelCanvas();
+  }
+};
+
+function drawWheelCanvas(){
+  const cv=$('#wheelCanvas'); if(!cv) return;
+  const ctx=cv.getContext('2d'), sz=340, r=sz/2, n=WHEEL_SEGMENTS.length, sl=(2*Math.PI)/n;
+  const dpr=window.devicePixelRatio||1;
+  cv.width=sz*dpr; cv.height=sz*dpr; ctx.scale(dpr,dpr);
+  WHEEL_SEGMENTS.forEach((s,i)=>{
+    const a0=i*sl - Math.PI/2, a1=a0+sl;
+    ctx.beginPath(); ctx.moveTo(r,r); ctx.arc(r,r,r-2,a0,a1); ctx.closePath();
+    const grad=ctx.createRadialGradient(r,r,18,r,r,r);
+    grad.addColorStop(0,'rgba(255,255,255,.22)');
+    grad.addColorStop(0.28,s.color);
+    grad.addColorStop(1,s.type==='none'?'#0F172A':s.color);
+    ctx.fillStyle=grad; ctx.fill();
+    ctx.lineWidth=2.5; ctx.strokeStyle='rgba(254,243,199,.68)'; ctx.stroke();
+
+    ctx.save(); ctx.translate(r,r); ctx.rotate(a0+sl/2);
+    ctx.textAlign='right';
+    ctx.fillStyle=s.type==='none'?'#CBD5E1':'#FFFFFF';
+    ctx.font='800 12.5px Manrope, sans-serif';
+    ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=4;
+    ctx.fillText(s.short, r-20, 4.5);
+    ctx.restore();
+  });
+  // Cercle interne sculpté 3D
+  ctx.beginPath(); ctx.arc(r,r,38,0,Math.PI*2);
+  ctx.strokeStyle='rgba(254,243,199,.55)'; ctx.lineWidth=3; ctx.stroke();
+}
+
+function wheelSpinAction(usePaid){
+  if(_wheelSpinning) return;
+  const res=Wheel.spin(usePaid);
+  if(!res.ok){
+    if(res.needDeposit){
+      openModal({title:'Solde CLI insuffisant',body:'<p style="font-size:13.5px;color:var(--gray)">'+esc(res.err)+'</p>',
+        actions:'<button class="btn btn-outline" onclick="closeModal()">Fermer</button><button class="btn btn-primary" onclick="closeModal();go(\'withdraw\')">Dépôt</button>'});
+      return;
+    }
+    toast(res.err,'warn'); return;
+  }
+  _wheelSpinning=true;
+  const stage=$('#wheelStage'); if(stage){ stage.classList.remove('lose-shake'); stage.classList.add('spinning'); }
+  const btn=$('#btnWheelSpin'); if(btn) btn.disabled=true;
+  const sliceDeg=360/WHEEL_SEGMENTS.length;
+  const jitter=(Math.random()-0.5)*(sliceDeg*0.42);
+  const targetOffset=(360-(res.idx+0.5)*sliceDeg+jitter+360)%360;
+  const base=Math.ceil(_wheelDeg/360)*360 + 360*6;
+  _wheelDeg=base+targetOffset;
+  const cv=$('#wheelCanvas');
+  if(cv){ void cv.offsetWidth; cv.style.transform='rotate('+_wheelDeg+'deg)'; }
+  if(typeof updateTopBalance==='function') updateTopBalance();
+  setTimeout(()=>{
+    _wheelSpinning=false;
+    if(stage) stage.classList.remove('spinning');
+    if(res.won){
+      if(navigator.vibrate) try{ navigator.vibrate([25,50,35]); }catch(_){}
+      toast('🎉 Gagné : '+res.seg.label+' !','ok','gift');
+      openModal({
+        title:'Félicitations !',
+        body:'<div style="text-align:center;padding:10px 0">'
+          +'<div style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#1E1302;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 10px 22px -6px rgba(245,158,11,.55)">'+ic('crown')+'</div>'
+          +'<h3 style="margin:0 0 6px;font-size:21px;color:var(--navy)">'+esc(res.seg.label)+'</h3>'
+          +'<p style="font-size:13px;color:var(--gray)">Ta récompense a été créditée immédiatement sur ton compte.</p></div>',
+        actions:'<button class="btn btn-gold btn-block" onclick="closeModal();render()">Collecter !</button>'
+      });
+    } else {
+      if(stage){ stage.classList.add('lose-shake'); }
+      if(navigator.vibrate) try{ navigator.vibrate(70); }catch(_){}
+      toast('Pas de chance cette fois… Retente !','warn','alert-circle');
+      openModal({
+        title:'Dommage · Pas de chance !',
+        body:'<div style="text-align:center;padding:10px 0">'
+          +'<div style="width:62px;height:62px;border-radius:20px;background:#334155;color:#F8FAFC;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">'+ic('alert-circle')+'</div>'
+          +'<h3 style="margin:0 0 6px;font-size:19px">Pas de chance sur ce tour</h3>'
+          +'<p style="font-size:13px;color:var(--gray)">La roue peut vite basculer sur le Jackpot 1 500 F ou +25 000 Crypto !</p></div>',
+        actions:'<button class="btn btn-outline" onclick="closeModal();render()">Fermer</button><button class="btn btn-gold" onclick="closeModal();render();wheelSpinAction(Wheel.freeLeft(Auth.currentUser().id)<=0)">'+ic('repeat')+'Rejouer</button>'
+      });
+    }
+  },5050);
+}
+
+/* ================================================================
+   PAGE COFFRES MYSTÈRES GOLDEN (DÉDIÉE)
+   ================================================================ */
+function chestSvgHTML(tier,isAnim){
+  const pal={
+    bronze:{lid1:'#D97706',lid2:'#78350F',body1:'#B45309',body2:'#451A03',trim1:'#FCD34D',trim2:'#B45309',glow:'#F59E0B'},
+    gold:{lid1:'#FDE047',lid2:'#B45309',body1:'#D97706',body2:'#78350F',trim1:'#FEF9C3',trim2:'#D97706',glow:'#FDE047'},
+    diamant:{lid1:'#7DD3FC',lid2:'#1E3A8A',body1:'#0284C7',body2:'#0F172A',trim1:'#FDE68A',trim2:'#D97706',glow:'#38BDF8'}
+  }[tier||'gold'];
+  const uidS='ch_'+tier+'_'+Math.random().toString(36).slice(2,6);
+  return '<svg class="'+(isAnim?'chest-anim-svg':'chest-svg-float')+'" viewBox="0 0 140 120" aria-hidden="true">'
+    +'<defs>'
+      +'<linearGradient id="'+uidS+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+pal.body1+'"/><stop offset="100%" stop-color="'+pal.body2+'"/></linearGradient>'
+      +'<linearGradient id="'+uidS+'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+pal.lid1+'"/><stop offset="100%" stop-color="'+pal.lid2+'"/></linearGradient>'
+      +'<linearGradient id="'+uidS+'t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+pal.trim1+'"/><stop offset="100%" stop-color="'+pal.trim2+'"/></linearGradient>'
+      +'<radialGradient id="'+uidS+'g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="'+pal.glow+'"/><stop offset="100%" stop-color="transparent"/></radialGradient>'
+    +'</defs>'
+    +'<ellipse cx="70" cy="108" rx="52" ry="8" fill="rgba(0,0,0,.32)"/>'
+    // Corps inférieur du coffre
+    +'<path d="M20 54 L120 54 L114 102 Q113 106 108 106 L32 106 Q27 106 26 102 Z" fill="url(#'+uidS+'b)" stroke="url(#'+uidS+'t)" stroke-width="3"/>'
+    // Lueur intérieure (visible à l'ouverture)
+    +'<ellipse class="chest-glow-core" cx="70" cy="54" rx="44" ry="12" fill="url(#'+uidS+'g)" opacity="'+(isAnim?'0.18':'0.25')+'"/>'
+    // Bandes dorées verticales
+    +'<rect x="34" y="54" width="10" height="52" rx="2" fill="url(#'+uidS+'t)"/>'
+    +'<rect x="96" y="54" width="10" height="52" rx="2" fill="url(#'+uidS+'t)"/>'
+    // Couvercle 3D (groupe animé à l'ouverture)
+    +'<g class="chest-lid-group">'
+      +'<path d="M16 54 C16 24 38 14 70 14 C102 14 124 24 124 54 Z" fill="url(#'+uidS+'l)" stroke="url(#'+uidS+'t)" stroke-width="3.2"/>'
+      +'<path d="M34 21 C44 16 56 15 44 54 L34 54 Z" fill="url(#'+uidS+'t)"/>'
+      +'<path d="M96 54 L106 54 C94 15 106 16 96 21 Z" fill="url(#'+uidS+'t)"/>'
+      +'<path d="M30 34 Q70 22 110 34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>'
+      +'<rect x="14" y="48" width="112" height="9" rx="4" fill="url(#'+uidS+'t)"/>'
+    +'</g>'
+    // Serrure diamant centrale
+    +'<rect x="59" y="45" width="22" height="24" rx="6" fill="url(#'+uidS+'t)" stroke="#451A03" stroke-width="1.5"/>'
+    +'<circle cx="70" cy="55" r="3.5" fill="#1E1302"/>'
+    +'<path d="M68.5 57 L71.5 57 L72.5 64 L67.5 64 Z" fill="#1E1302"/>'
+  +'</svg>';
+}
+
+VIEWS.chests={
+  active:'chests',
+  render(u){
+    const w=Wallet.get(u.id);
+    return '<div class="sec-head" style="margin-top:0"><h2>'+ic('gift')+'Coffres Mystères Golden</h2>'
+      +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+        +'<button class="btn btn-outline btn-sm" onclick="go(\'wheel\')">'+ic('clover')+'Roue 3D</button>'
+        +'<span class="badge b-amber">'+ic('wallet')+fmt(w.balance)+' CLI</span>'
+      +'</div></div>'
+      +'<section class="chests-hero">'
+        +'<div style="flex:1 1 260px">'
+          +'<div style="font-size:10.5px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#FBBF24;margin-bottom:4px">Salle des Trésors · 100 % Gagnant</div>'
+          +'<h3 style="font-size:clamp(19px,3vw,24px);margin:0 0 6px;color:#FEF3C7">Déverrouille des Jackpots instantanés</h3>'
+          +'<p style="font-size:13px;color:rgba(253,230,138,.82);margin:0">Chaque coffre contient un gros lot de Crypto ou jusqu’à <b>12 000 CLI en cash</b> + des boosts cumulables.</p>'
+        +'</div>'
+        +'<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">'
+          +'<span class="badge b-amber" style="font-size:12px;padding:6px 12px">'+ic('wallet')+'Solde : '+fmt(w.balance)+' CLI</span>'
+          +'<button class="btn btn-gold btn-sm" onclick="go(\'withdraw\')">'+ic('plus')+'Recharger en CLI</button>'
+        +'</div>'
+      +'</section>'
+      +'<div class="chests-grid">'
+        +CHEST_PACKS.map(c=>{
+          const cls='tier-'+(c.tier||'bronze');
+          const btnCls=(c.tier==='gold'||c.tier==='diamant')?'btn-gold':'btn-champagne';
+          return '<article class="chest-showcase '+cls+'">'
+            +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
+              +'<span class="vip-badge-elite">'+ic(c.tier==='diamant'?'gem':(c.tier==='gold'?'crown':'sparkles'))+esc(c.tag)+'</span>'
+              +'<b style="font-family:Manrope,sans-serif;font-size:17px;color:'+(c.tier==='bronze'?'#B45309':'#FDE047')+'">'+fmt(c.cost)+' CLI</b>'
+            +'</div>'
+            +'<div class="chest-visual-box">'+chestSvgHTML(c.tier,false)+'</div>'
+            +'<div>'
+              +'<h3 style="margin:0 0 4px;font-size:17px">'+esc(c.name)+'</h3>'
+              +'<p style="margin:0;font-size:12px;opacity:.82">'+esc(c.desc)+'</p>'
+            +'</div>'
+            +'<div class="chest-odds">'
+              +c.odds.map(o=>'<div class="chest-odd"><span>'+esc(o[0])+'</span><b>'+esc(o[1])+'</b></div>').join('')
+            +'</div>'
+            +'<button class="btn '+btnCls+' btn-block" style="margin-top:auto" onclick="wheelOpenChest(\''+c.id+'\')">'+ic('sparkles')+'Ouvrir ('+fmt(c.cost)+' F)</button>'
+          +'</article>';
+        }).join('')
+      +'</div>';
+  }
+};
+
+function wheelOpenChest(chestId){
+  const r=Wheel.openChest(chestId);
+  if(!r.ok){
+    if(r.needDeposit){
+      openModal({title:'Solde CLI insuffisant',body:'<p style="font-size:13.5px;color:var(--gray)">'+esc(r.err)+'</p>',
+        actions:'<button class="btn btn-outline" onclick="closeModal()">Fermer</button><button class="btn btn-secondary" onclick="closeModal();go(\'convert\')">Convertir</button><button class="btn btn-gold" onclick="closeModal();go(\'withdraw\')">Dépôt</button>'});
+      return;
+    }
+    toast(r.err,'warn'); return;
+  }
+  if(typeof updateTopBalance==='function') updateTopBalance();
+  openModal({
+    title:'Ouverture · '+esc(r.chest.name),
+    body:'<div class="chest-anim-stage shaking" id="chestAnimStage">'
+      +'<div class="chest-rays"></div>'
+      +chestSvgHTML(r.chest.tier||'gold',true)
+      +'<div id="chestAnimStatus" style="margin-top:10px;font-weight:800;font-size:13.5px;color:var(--amber)">'+ic('sparkles')+' Déverrouillage du trésor...</div>'
+      +'<div id="chestLootSlot"></div>'
+    +'</div>',
+    actions:'<button class="btn btn-outline" id="chestCloseBtn" style="display:none" onclick="closeModal();render()">Fermer</button><button class="btn btn-gold" id="chestCollectBtn" style="display:none" onclick="closeModal();render()">'+ic('crown')+'Collecter !</button>'
+  });
+  setTimeout(()=>{
+    const st=$('#chestAnimStage'); if(!st) return;
+    st.classList.remove('shaking');
+    st.classList.add('opened');
+    if(navigator.vibrate) try{ navigator.vibrate([30,45,30]); }catch(_){}
+    const info=$('#chestAnimStatus'); if(info) info.style.display='none';
+    const slot=$('#chestLootSlot');
+    if(slot){
+      slot.innerHTML='<div class="chest-loot-card">'
+        +'<div style="font-size:11px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;color:#B45309">Récompense obtenue</div>'
+        +'<div style="font-family:Manrope,sans-serif;font-size:22px;font-weight:900;margin:4px 0;color:#451A03">'+esc(r.mainPrize)+'</div>'
+        +(r.bonusTxt?'<div style="font-size:12.5px;font-weight:800;color:#15803D">'+esc(r.bonusTxt)+'</div>':'')
+        +'<div style="font-size:11.5px;color:#78350F;margin-top:4px">Crédité immédiatement sur ton compte Clicash.</div>'
+      +'</div>';
+    }
+    const cBtn=$('#chestCollectBtn'), clBtn=$('#chestCloseBtn');
+    if(cBtn) cBtn.style.display='inline-flex';
+    if(clBtn) clBtn.style.display='inline-flex';
+  },880);
 }
 
 function depositFormHTML(u){
@@ -3350,11 +4673,11 @@ const wdErr=m=>({ok:false,err:m});
 
 /* Types d'objectifs : chaque valeur est calculée à partir des données réelles du compte */
 const WD_OBJ_TYPES=[
-  {id:'referrals_total',    label:'Inviter 4 amis',                      unit:'amis',     get:(db,u)=>db.referral_relations.filter(r=>r.referrerId===u.id).length},
-  {id:'referrals_unlocked', label:'Inscriptions avec déblocage de compte avec 3000F', unit:'filleuls',get:(db,u)=>db.referral_relations.filter(r=>r.referrerId===u.id).filter(r=>(db.unlock_payments||[]).some(p=>p.userId===r.refereeId&&p.status==='validé')).length},
+  {id:'referrals_total',    label:'Inviter 6 amis',                      unit:'amis',     get:(db,u)=>db.referral_relations.filter(r=>r.referrerId===u.id).length},
+  {id:'referrals_unlocked', label:'4 amis avec validation 3 000 F',      unit:'filleuls', get:(db,u)=>db.referral_relations.filter(r=>r.referrerId===u.id).filter(r=>(db.unlock_payments||[]).some(p=>p.userId===r.refereeId&&p.status==='validé')).length},
   {id:'validation_steps',   label:'Compléter 5 étapes de validation',     unit:'étapes',   get:(db,u)=>Referral.steps(u.id).filter(x=>x.ok).length},
-  {id:'crypto_mined',       label:'Mine 5 000 000 de Cryto',              unit:'Crypto',   get:(db,u)=>(Clicker.load(u.id).lifetime||Clicker.load(u.id).points||0)},
-  {id:'total_earned',       label:'Atteindre 10 000 Cli',                unit:'Cli',      get:(db,u)=>Math.max(((db.wallets.find(w=>w.userId===u.id)||{}).balance)||0, ((db.wallets.find(w=>w.userId===u.id)||{}).totalEarned)||0)},
+  {id:'crypto_mined',       label:'Mine 10 000 000 de Crypto',           unit:'Crypto',   get:(db,u)=>(Clicker.load(u.id).lifetime||Clicker.load(u.id).points||0)},
+  {id:'total_earned',       label:'Atteindre 15 000 Cli',                unit:'Cli',      get:(db,u)=>Math.max(((db.wallets.find(w=>w.userId===u.id)||{}).balance)||0, ((db.wallets.find(w=>w.userId===u.id)||{}).totalEarned)||0)},
   {id:'referrals_active',   label:'Filleuls actifs',                     unit:'filleuls', get:(db,u)=>Referral.list(u.id).filter(x=>x.active).length},
   {id:'account_age',        label:'Ancienneté du compte',                 unit:'jours',    get:(db,u)=>Math.floor((Date.now()-new Date(u.createdAt))/864e5)},
   {id:'email_verified',     label:'Adresse e-mail vérifiée',              bool:true,       get:(db,u)=>u.emailVerified?1:0},
@@ -3434,8 +4757,16 @@ const WD={
     return {cfg,limits:lim,first,objectives:objs,unlock:un,open,payout,balance:w.balance,objOk,unlockOk,allOk,blockers,
       canRequest:allOk&&!open&&!!payout&&w.balance>=lim.min}; },
 
+  /* ----- calcul des frais de retrait (5% standard, 0% VIP) & option Express (+500 F) ----- */
+  feeInfo(userId,amount,isExpress=false){
+    const vip=VIP.get(userId); const zeroFee=!!(vip&&vip.plan&&vip.plan.zeroFee);
+    const rate=zeroFee?0:0.05; const fee=Math.round((Number(amount)||0)*rate);
+    const express=!!isExpress; const expressFee=express?500:0;
+    const totalFee=fee+expressFee; const net=Math.max(0,(Number(amount)||0)-totalFee);
+    return {rate,zeroFee,fee,express,expressFee,totalFee,net}; },
+
   /* ----- validation d'un montant (même logique pour l'aperçu et pour la demande) ----- */
-  validateAmount(userId,raw){
+  validateAmount(userId,raw,isExpress=false){
     const el=this.eligibility(userId), lim=el.limits;
     if(!el.cfg.enabled) return wdErr('Les retraits sont temporairement suspendus.');
     if(!el.unlockOk) return wdErr(el.unlock.state==='en attente'?'Ton paiement de déblocage est en cours de vérification.':'Paye d\u2019abord les frais de déblocage de '+fcfa(el.cfg.unlockFee)+'.');
@@ -3447,21 +4778,25 @@ const WD={
     if(!Number.isFinite(amount)||!Number.isInteger(amount)||amount<=0) return wdErr('Saisis un montant entier, en F CFA.');
     if(amount<lim.min) return wdErr(lim.first?'Pour ton premier retrait, le montant minimum est de '+fcfa(lim.min)+'.':'À partir du 2ᵉ retrait, le montant minimum est de '+fcfa(lim.min)+'.');
     if(amount>el.balance) return wdErr('Solde insuffisant : tu disposes de '+fcfa(el.balance)+' (il te manque '+fcfa(amount-el.balance)+').');
-    return {ok:true,amount,el}; },
+    const fi=this.feeInfo(userId,amount,isExpress);
+    if(fi.net<100) return wdErr('Après frais ('+fcfa(fi.totalFee)+'), le net reçu doit être d\u2019au moins 100 F CFA.');
+    return {ok:true,amount,el,fi}; },
 
   /* ----- création d'une demande : débit immédiat du solde (réservation) ----- */
-  request(userId,raw){
-    const v=this.validateAmount(userId,raw); if(!v.ok) return v;
-    const {amount,el}=v; const now=new Date().toISOString(); const ref='WD-'+genCode(7); const id=uid();
+  request(userId,raw,isExpress=false){
+    const v=this.validateAmount(userId,raw,isExpress); if(!v.ok) return v;
+    const {amount,el,fi}=v; const now=new Date().toISOString(); const ref='WD-'+genCode(7); const id=uid();
     const snap={first:el.first,min:el.limits.min,balanceBefore:el.balance,
-      unlock:el.unlock.state,objDone:el.objectives.filter(o=>o.done).length,objTotal:el.objectives.length};
+      unlock:el.unlock.state,objDone:el.objectives.filter(o=>o.done).length,objTotal:el.objectives.length,
+      feeRate:fi.rate,fee:fi.fee,express:fi.express,expressFee:fi.expressFee,netAmount:fi.net};
+    const txLabel='Demande de retrait'+(fi.express?' Express':'')+' · '+this.methodName(el.payout.method);
     Store.mutate(db=>{ const w=db.wallets.find(x=>x.userId===userId); if(w.balance<amount) return; w.balance-=amount;
       db.withdrawal_requests=db.withdrawal_requests||[];
-      db.withdrawal_requests.unshift({id,ref,userId,amount,method:el.payout.method,phone:el.payout.phone,status:'en attente',reason:'',snap,createdAt:now,reviewedAt:null,reviewedBy:null,paidAt:null});
-      db.wallet_transactions.unshift({id:uid(),userId,type:'retrait',label:'Demande de retrait · '+this.methodName(el.payout.method),amount,status:'en attente',ref,gameId:null,meta:{requestId:id,phone:el.payout.phone},date:now}); });
+      db.withdrawal_requests.unshift({id,ref,userId,amount,fee:fi.fee,express:fi.express,expressFee:fi.expressFee,netAmount:fi.net,method:el.payout.method,phone:el.payout.phone,status:'en attente',reason:'',snap,createdAt:now,reviewedAt:null,reviewedBy:null,paidAt:null});
+      db.wallet_transactions.unshift({id:uid(),userId,type:'retrait',label:txLabel,amount,status:'en attente',ref,gameId:null,meta:{requestId:id,phone:el.payout.phone,fee:fi.fee,express:fi.express,expressFee:fi.expressFee,netAmount:fi.net},date:now}); });
     if(!this.requestsOf(userId).some(r=>r.id===id)) return wdErr('Solde insuffisant.');
-    logSecurity(userId,'retrait_demande','Demande '+ref+' · '+amount+' F CFA');
-    Notif.add(userId,{title:'Demande de retrait enregistrée',msg:'Ta demande de '+fcfa(amount)+' (réf. '+ref+') est en attente de validation.',cat:'portefeuille'});
+    logSecurity(userId,'retrait_demande','Demande '+ref+' · '+amount+' F CFA (net '+fi.net+' F'+(fi.express?', Express':'')+')');
+    Notif.add(userId,{title:'Demande de retrait enregistrée',msg:'Ta demande de '+fcfa(amount)+' (net reçu : '+fcfa(fi.net)+(fi.express?' · Express':'')+', réf. '+ref+') est en attente de validation.',cat:'portefeuille'});
     return {ok:true,request:this.requestsOf(userId)[0]}; },
 
   /* ----- décision de l'administrateur ----- */
@@ -3580,14 +4915,27 @@ function wdUnlockHTML(el){ const un=el.unlock, fee=un.fee; const pay=un.payment;
     </ol></div></div>`; }
 
 /* ---------- Bloc : VOS OBJECTIFS À ATTEINDRE ---------- */
+const OB_ACT={referrals_total:['Inviter',"go('referral')"],referrals_unlocked:['Voir Team',"go('referral')"],validation_steps:['Valider',"go('referral')"],crypto_mined:['Miner',"go('crypto')"],total_earned:['Convertir',"go('convert')"],email_verified:['Vérifier','openVerifyModal()'],phone_set:['Ajouter','openProfileEdit()'],avatar_set:['Ajouter','openProfileEdit()'],payout_set:['Configurer','wdPayoutModal()']};
 function wdObjectivesHTML(el){ const o=el.objectives; const done=o.filter(x=>x.done).length;
+  const totalPct=o.length?Math.round((done/o.length)*100):100;
   return `<div class="sec-head"><h2>${ic('target')}VOS OBJECTIFS À ATTEINDRE</h2><span class="badge ${done===o.length?'b-green':'b-blue'}">${done} / ${o.length} validé${done>1?'s':''}</span></div>
-    <div class="card ob-list">${o.map(x=>{ const st=OB_ST[x.status];
-      const val=x.bool?(x.done?'Fait':'Pas encore'):`${fmt(Math.min(x.value,x.target))} / ${fmt(x.target)} ${esc(x.unit)}`;
-      return `<div class="ob ob-${x.done?'done':(x.status==='en cours'?'now':'todo')}"><div class="ob-ico">${x.done?ic('check'):(x.status==='en cours'?ic('loader-circle'):ic('circle'))}</div>
-        <div class="ob-main"><div class="ob-top"><div class="ob-t">${esc(x.title)}</div><span class="badge ${st[0]}">${ic(st[1])}${st[2]}</span></div>
-        ${x.description?`<div class="ob-d">${esc(x.description)}</div>`:''}
-        <div class="progress"><i data-w="${x.pct}" style="width:0"></i></div><div class="ob-n"><span>${val}</span><b>${x.pct}%</b></div></div></div>`; }).join('')}</div>`; }
+    <div class="card ob-list">
+      <div class="ob-summary"><b>Progression globale</b><span style="font-size:12.5px;font-weight:800;color:var(--blue)">${totalPct}%</span></div>
+      <div class="ob-sum-bar"><i data-w="${totalPct}" style="width:${totalPct}%"></i></div>
+      <div class="ob-grid">${o.map(x=>{
+        const val=x.bool?(x.done?'Validé':'À faire'):`${fmt(Math.min(x.value,x.target))} / ${fmt(x.target)} ${esc(x.unit)}`;
+        const act=OB_ACT[x.type];
+        return `<div class="ob ob-${x.done?'done':(x.status==='en cours'?'now':'todo')}">
+          <div class="ob-ico">${x.done?ic('check'):(x.status==='en cours'?ic('loader-circle'):ic('target'))}</div>
+          <div class="ob-main">
+            <div class="ob-top"><div class="ob-t">${esc(x.title)}</div><b style="font-size:12px;color:${x.done?'var(--green)':'var(--navy)'}">${x.pct}%</b></div>
+            <div class="progress"><i data-w="${x.pct}" style="width:0"></i></div>
+            <div class="ob-n"><span>${val}</span></div>
+          </div>
+          <div class="ob-act">${x.done?`<span class="badge b-green">${ic('check')}Validé</span>`:(act?`<button type="button" class="btn btn-outline btn-xs" onclick="${act[1]}">${act[0]} ${ic('chevron-right')}</button>`:'')}</div>
+        </div>`;
+      }).join('')}</div>
+    </div>`; }
 
 /* ---------- Bloc : FÉLICITATIONS ---------- */
 function wdOkHTML(el){
@@ -3597,7 +4945,9 @@ function wdOkHTML(el){
     <button class="btn btn-white btn-lg" onclick="wdFocusForm()">${ic('banknote')}EFFECTUER UN RETRAIT</button></div>`; }
 
 /* ---------- Bloc : formulaire de retrait ---------- */
+let _wdExpress=false;
 function wdFormHTML(u,el){ const lim=el.limits, can=el.canRequest; const maxPossible=el.balance;
+  const vip=VIP.get(u.id); const isZeroFee=!!(vip&&vip.plan&&vip.plan.zeroFee);
   const lockMsg=!can&&el.blockers.length?el.blockers[0]:'';
   return `<div class="card wd-form ${can?'':'locked'}" id="wdForm"><div class="wd-form-head"><h4>${ic('banknote')}Effectuer un retrait</h4>
     ${can?'<span class="badge b-green">'+ic('check')+'Disponible</span>':'<span class="badge b-gray">'+ic('lock')+'Verrouillé</span>'}</div>
@@ -3606,8 +4956,15 @@ function wdFormHTML(u,el){ const lim=el.limits, can=el.canRequest; const maxPoss
       <div class="amt-wrap"><input class="input" id="wd-amt" type="number" inputmode="numeric" min="${lim.min}" step="1" placeholder="Ex. ${fmt(lim.min)}" oninput="wdLive()" ${can?'':'disabled'}><span class="suf">F CFA</span></div>
       <div class="f-err"></div><div class="wd-hint" id="wdHint">${can?`Minimum ${fcfa(lim.min)} · solde ${fcfa(el.balance)}`:''}</div></div>
     ${can?`<div class="wd-quick"><button type="button" onclick="wdSet(${lim.min})">Minimum · ${fmt(lim.min)}</button>${maxPossible>lim.min?`<button type="button" onclick="wdSet(${maxPossible})">Tout mon solde · ${fmt(maxPossible)}</button>`:''}</div>`:''}
+    <button type="button" class="wd-express-box ${_wdExpress?'on':''}" id="wdExpress" onclick="wdToggleExpress()" ${can?'':'disabled'} style="width:100%;text-align:left;cursor:${can?'pointer':'not-allowed'}">
+      <div class="wd-express-l">${ic('zap')}<div><div style="font-size:13px;font-weight:800;color:var(--ink)">Retrait Express (prioritaire)</div><div class="tiny mut">Traitement prioritaire en moins de 30 min · +500 F CFA</div></div></div>
+      <span class="badge ${_wdExpress?'b-gold':'b-gray'}" id="wdExpBadge">${_wdExpress?'Activé':'+500 F'}</span>
+    </button>
     <div class="wd-recap"><div class="kv"><span class="k">Moyen de paiement</span><span class="v">${el.payout?esc(WD.methodName(el.payout.method)):'—'}</span></div>
-      <div class="kv"><span class="k">Numéro de réception</span><span class="v">${el.payout?esc(el.payout.phone):'—'}</span></div></div>
+      <div class="kv"><span class="k">Numéro de réception</span><span class="v">${el.payout?esc(el.payout.phone):'—'}</span></div>
+      <div class="kv"><span class="k">Commission (${isZeroFee?'0 % Pass VIP':'5 %'})</span><span class="v" id="wdFeeVal">${isZeroFee?'0 F CFA (VIP)':'—'}</span></div>
+      <div class="kv"><span class="k">Option Express</span><span class="v" id="wdExpVal">${_wdExpress?'500 F CFA':'Désactivée'}</span></div>
+      <div class="kv"><span class="k" style="font-weight:700;color:var(--ink)">Net reçu estimé</span><span class="v" id="wdNetVal" style="color:var(--brand)">—</span></div></div>
     <button class="btn btn-primary btn-lg btn-block" id="wdBtn" onclick="wdSubmit()" ${can?'':'disabled'}>${ic(can?'send':'lock')}Effectuer un retrait</button></div>`; }
 
 /* ---------- Bloc : historique unifié ---------- */
@@ -3670,7 +5027,16 @@ function wdHistoryHTML(u){
     </div>`;
 }
 
-/* ---------- PAGE RETRAIT ---------- */
+/* ---------- PAGE RETRAIT & DÉPÔT ---------- */
+let _wdTab='retrait';
+function wdSwitchOp(tab){
+  _wdTab=tab==='depot'?'depot':'retrait';
+  const sw=$('#wdOpSwitch');
+  if(sw) sw.querySelectorAll('.wd-op-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===_wdTab));
+  const panel=$('#wdOpPanel'); const u=Auth.currentUser();
+  if(panel&&u){ panel.innerHTML=_wdTab==='depot'?depositFormHTML(u):wdFormHTML(u,WD.eligibility(u.id)); if(window.lucide) lucide.createIcons(); }
+}
+
 VIEWS.withdraw={active:'withdraw',
 render(u){ const el=WD.eligibility(u.id); const cfg=el.cfg;
   let top='';
@@ -3681,8 +5047,13 @@ render(u){ const el=WD.eligibility(u.id); const cfg=el.cfg;
   const adminHint=(Admin.is(u)&&!(Store.read().withdraw_objectives||[]).length)?`<div class="info-strip" style="margin-top:14px">${ic('settings')}<span><b>Administrateur :</b> aucun objectif n\u2019est configuré. <button class="link" onclick="go('admin')">Configurer les objectifs</button></span></div>`:'';
   return `<div class="sec-head" style="margin-top:0"><h2>${ic('landmark')}Retrait & Dépôt</h2><button class="btn btn-ghost btn-sm" onclick="go('wallet')">${ic('wallet')}Portefeuille</button></div>
     ${wdHeroHTML(u,el)}<div class="wd-flow">${top}</div>${adminHint}
-    <div class="sec-head"><h2>${ic('send')}Demande de retrait</h2></div>
-    <div class="grid-2" style="align-items:start">${wdFormHTML(u,el)}${depositFormHTML(u)}</div>
+    <div class="wd-op-card" style="margin-top:20px">
+      <div class="wd-op-switch" id="wdOpSwitch">
+        <button type="button" class="wd-op-btn ${_wdTab==='retrait'?'active':''}" data-tab="retrait" onclick="wdSwitchOp('retrait')">${ic('banknote')}<span>Retrait</span></button>
+        <button type="button" class="wd-op-btn ${_wdTab==='depot'?'active':''}" data-tab="depot" onclick="wdSwitchOp('depot')">${ic('plus')}<span>Dépôt</span></button>
+      </div>
+      <div id="wdOpPanel">${_wdTab==='depot'?depositFormHTML(u):wdFormHTML(u,el)}</div>
+    </div>
     ${wdHistoryHTML(u)}`; },
 mount(u){ const m=wdMotion();
   $$('.wd-hero [data-count]').forEach(e=>{ if(m) animateCount(e,+e.dataset.count,900); });
@@ -3703,27 +5074,41 @@ mount(u){ const m=wdMotion();
     if(empty) empty.style.display=vis===0?'block':'none';
   })); } };
 
-function wdFocusForm(){ const f=$('#wdForm'); if(!f) return; const me=Auth.currentUser(); if(me&&!WD.payout(me.id)){ wdPayoutModal(); return; } f.scrollIntoView({behavior:wdMotion()?'smooth':'auto',block:'center'}); setTimeout(()=>{ const i=$('#wd-amt'); if(i&&!i.disabled) i.focus({preventScroll:true}); },400); }
+function wdFocusForm(){ if(_wdTab!=='retrait') wdSwitchOp('retrait'); const f=$('#wdForm'); if(!f) return; const me=Auth.currentUser(); if(me&&!WD.payout(me.id)){ wdPayoutModal(); return; } f.scrollIntoView({behavior:wdMotion()?'smooth':'auto',block:'center'}); setTimeout(()=>{ const i=$('#wd-amt'); if(i&&!i.disabled) i.focus({preventScroll:true}); },400); }
 function wdSet(n){ const i=$('#wd-amt'); if(!i) return; i.value=n; wdLive(); i.focus({preventScroll:true}); }
+function wdToggleExpress(){ const btn=$('#wdExpress'); if(!btn||btn.disabled) return;
+  _wdExpress=!_wdExpress; btn.classList.toggle('on',_wdExpress);
+  const b=$('#wdExpBadge'); if(b){ b.className='badge '+(_wdExpress?'b-gold':'b-gray'); b.textContent=_wdExpress?'Activé':'+500 F'; }
+  const ev=$('#wdExpVal'); if(ev) ev.textContent=_wdExpress?'500 F CFA':'Désactivée';
+  wdLive(); }
 function wdLive(){ const u=Auth.currentUser(); const i=$('#wd-amt'), h=$('#wdHint'); if(!i||!h) return; const f=i.closest('.field'); f.classList.remove('err'); h.className='wd-hint';
-  const el=WD.eligibility(u.id); const lim=el.limits;
+  const el=WD.eligibility(u.id); const lim=el.limits; const amt=Number(i.value)||0;
+  const fi=WD.feeInfo(u.id,amt,_wdExpress);
+  const fv=$('#wdFeeVal'), ev=$('#wdExpVal'), nv=$('#wdNetVal');
+  if(fv) fv.textContent=amt>0?(fi.zeroFee?'0 F CFA (Pass VIP)':fcfa(fi.fee)):(fi.zeroFee?'0 F CFA (VIP)':'—');
+  if(ev) ev.textContent=_wdExpress?'500 F CFA':'Désactivée';
+  if(nv) nv.textContent=amt>0?fcfa(fi.net):'—';
   if(i.value===''){ h.textContent='Minimum '+fcfa(lim.min)+' · solde '+fcfa(el.balance); return; }
-  const v=WD.validateAmount(u.id,i.value);
-  if(v.ok){ h.classList.add('ok'); h.textContent='Montant valide · il te restera '+fcfa(el.balance-v.amount)+' après ce retrait.'; }
+  const v=WD.validateAmount(u.id,i.value,_wdExpress);
+  if(v.ok){ h.classList.add('ok'); h.textContent='Net reçu : '+fcfa(v.fi.net)+' · solde restant : '+fcfa(el.balance-v.amount)+'.'; }
   else { h.classList.add('bad'); h.textContent=v.err; } }
-function wdSubmit(){ const u=Auth.currentUser(); clearErrs(); const raw=($('#wd-amt')||{}).value; const v=WD.validateAmount(u.id,raw);
+function wdSubmit(){ const u=Auth.currentUser(); clearErrs(); const raw=($('#wd-amt')||{}).value; const v=WD.validateAmount(u.id,raw,_wdExpress);
   if(!v.ok){ setErr('wd-amt',v.err); const h=$('#wdHint'); if(h) h.textContent=''; return; }
-  const el=v.el;
+  const {el,fi}=v;
   openModal({title:'Confirmer ta demande de retrait',
-    body:`<div class="kv"><span class="k">Montant</span><span class="v">${fcfa(v.amount)}</span></div>
+    body:`<div class="kv"><span class="k">Montant demandé</span><span class="v">${fcfa(v.amount)}</span></div>
+      <div class="kv"><span class="k">Commission (${fi.zeroFee?'0 % Pass VIP':'5 %'})</span><span class="v">${fi.zeroFee?'0 F CFA (VIP)':'-'+fcfa(fi.fee)}</span></div>
+      ${fi.express?`<div class="kv"><span class="k">Option Retrait Express</span><span class="v" style="color:var(--gold)">-${fcfa(fi.expressFee)}</span></div>`:''}
+      <div class="kv"><span class="k" style="font-weight:700;color:var(--ink)">Net reçu</span><span class="v" style="color:var(--brand);font-weight:800">${fcfa(fi.net)}</span></div>
       <div class="kv"><span class="k">Moyen de paiement</span><span class="v">${esc(WD.methodName(el.payout.method))}</span></div>
       <div class="kv"><span class="k">Numéro de réception</span><span class="v">${esc(el.payout.phone)}</span></div>
       <div class="kv"><span class="k">Solde après la demande</span><span class="v">${fcfa(el.balance-v.amount)}</span></div>
       <div class="info-strip" style="margin-top:12px">${ic('info')}<span>Le montant est <b>débité immédiatement</b> de ton solde, puis recrédité si la demande est refusée. Une seule demande peut être en cours à la fois.</span></div>`,
-    actions:`<button class="btn btn-outline" onclick="closeModal()">Modifier</button><button class="btn btn-primary" id="wdOk" onclick="wdConfirm(${v.amount})">${ic('check')}Confirmer la demande</button>`}); }
-function wdConfirm(amount){ const u=Auth.currentUser(); const b=$('#wdOk'); if(b){ if(b.disabled) return; b.disabled=true; }
-  const r=WD.request(u.id,amount); closeModal();
+    actions:`<button class="btn btn-outline" onclick="closeModal()">Modifier</button><button class="btn btn-primary" id="wdOk" onclick="wdConfirm(${v.amount},${fi.express})">${ic('check')}Confirmer la demande</button>`}); }
+function wdConfirm(amount,isExpress){ const u=Auth.currentUser(); const b=$('#wdOk'); if(b){ if(b.disabled) return; b.disabled=true; }
+  const r=WD.request(u.id,amount,!!isExpress); closeModal();
   if(!r.ok){ toast(esc(r.err),'err','alert-triangle'); render(); return; }
+  _wdExpress=false;
   toast('Demande de retrait enregistrée · réf. '+esc(r.request.ref),'ok','check-circle-2'); render(); }
 let _wdPm='tmoney';
 function wdPayoutModal(){ const u=Auth.currentUser(); const p=WD.payout(u.id); _wdPm=p?p.method:'tmoney';
@@ -3905,10 +5290,8 @@ render(u){ const w=Wallet.get(u.id); const hide=SafeStorage.getItem('me_hide')==
   +'<div class="vc-bottom"><div><div class="lab">Titulaire</div><div class="val">'+esc(u.prenom)+' '+esc(u.nom).toUpperCase()+'</div></div>'
   +'<div><div class="lab">N° de compte interne</div><div class="val">'+esc(w.accountNo)+'</div></div>'
   +'<div><div class="lab">Membre depuis</div><div class="val">'+fmtDate(w.createdAt)+'</div></div></div></div>'
-  +'<div class="wl-actions" style="grid-template-columns:repeat(4,minmax(0,1fr))">'
-  +'<button class="btn btn-primary btn-sm" onclick="go(\'crypto\')">'+ic('flame')+'Miner</button>'
-  +'<button class="btn btn-secondary btn-sm" onclick="go(\'convert\')">'+ic('repeat')+'Convertir</button>'
-  +'<button class="btn btn-outline btn-sm" onclick="go(\'withdraw\')">'+ic('landmark')+'Dépôt/Retrait</button>'
+  +'<div class="wl-actions">'
+  +'<button class="btn btn-primary btn-sm" onclick="go(\'withdraw\')">'+ic('landmark')+'Dépôt / Retrait</button>'
   +'<button class="btn btn-ghost btn-sm wl-btn-hide" onclick="toggleHide()">'+ic(hide?'eye':'eye-off')+'<span>'+(hide?'Afficher':'Masquer')+'</span></button></div>'
   +'<div class="info-strip" style="margin-top:6px">'+ic('info')+'<span>Cette carte est une <b>carte virtuelle interne</b> au portefeuille Clicash. Ce n\u2019est pas une carte bancaire.</span></div></div>'
   +'<div><div class="grid-4 cols-2">'
@@ -3926,11 +5309,11 @@ render(u){ const w=Wallet.get(u.id); const hide=SafeStorage.getItem('me_hide')==
     var unlCount = unlList.length;
 
     var goals = [
-      {id:'g1', t:'Inviter 4 amis', s:'Partage ton lien personnel ou ton QR code avec tes proches.', cur:Math.min(r.invited||0, 4), max:4, unit:'amis', btn:'Inviter', act:'go(\'referral\')'},
-      {id:'g2', t:'2 Inscriptions avec déblocage de compte avec 3000F', s:'Deux filleuls règlent leurs frais de déblocage (+300 F / 2 j récurrent pour toi).', cur:Math.min(unlCount, 2), max:2, unit:'filleuls', btn:'Voir ma Team', act:'go(\'referral\')'},
-      {id:'g3', t:'Compléter 5 étapes de validation', s:'Profil vérifié, moyen de paiement et premier minage effectué.', cur:Math.min(steps.filter(function(x){return x.ok;}).length, 5), max:5, unit:'étapes', btn:'Compléter', act:'openProfileEdit()'},
-      {id:'g4', t:'Mine 5 000 000 de Cryto', s:'Accumule au moins 5 000 000 de points de crypto dans La Crypte.', cur:Math.min(S.lifetime||S.points||0, 5000000), max:5000000, unit:'Crypto', btn:'Miner', act:'go(\'crypto\')'},
-      {id:'g5', t:'Atteindre 10 000 Cli', s:'Cumul de gains ou solde disponible de 10 000 Cli sur ton compte.', cur:Math.min(Math.max(ww.balance||0, ww.totalEarned||0), 10000), max:10000, unit:'Cli', btn:'Gagner des Cli', act:'go(\'convert\')'}
+      {id:'g1', t:'Inviter 6 amis', s:'Partage ton lien ou QR code.', cur:Math.min(r.invited||0, 6), max:6, unit:'amis', btn:'Inviter', act:'go(\'referral\')'},
+      {id:'g2', t:'4 amis avec validation 3 000 F', s:'4 filleuls activent leur compte.', cur:Math.min(unlCount, 4), max:4, unit:'filleuls', btn:'Voir ma Team', act:'go(\'referral\')'},
+      {id:'g3', t:'Compléter 5 étapes de validation', s:'Profil vérifié, paiement et minage.', cur:Math.min(steps.filter(function(x){return x.ok;}).length, 5), max:5, unit:'étapes', btn:'Valider', act:'go(\'referral\')'},
+      {id:'g4', t:'Mine 10 000 000 de Crypto', s:'Atteins 10 M de Crypto dans La Crypte.', cur:Math.min(S.lifetime||S.points||0, 10000000), max:10000000, unit:'Crypto', btn:'Miner', act:'go(\'crypto\')'},
+      {id:'g5', t:'Atteindre 15 000 Cli', s:'Cumule 15 000 Cli sur ton compte.', cur:Math.min(Math.max(ww.balance||0, ww.totalEarned||0), 15000), max:15000, unit:'Cli', btn:'Convertir', act:'go(\'convert\')'}
     ];
 
     var allDone = goals.every(function(g){ return g.cur >= g.max; });
@@ -3938,7 +5321,7 @@ render(u){ const w=Wallet.get(u.id); const hide=SafeStorage.getItem('me_hide')==
     return '<div class="sec-head"><h2>'+ic('target')+'Objectifs</h2><button class="link" onclick="openRefRules()">Règles complètes '+ic('chevron-right')+'</button></div>'
     +'<div class="card" style="margin-bottom:18px">'
       +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">'
-        +'<div><b>Progression globale des objectifs</b><div style="font-size:12px;color:var(--gray)">Remplis les 5 conditions pour débloquer la totalité de tes retraits</div></div>'
+        +'<div><b>Progression</b><div style="font-size:12px;color:var(--gray)">5 objectifs à valider</div></div>'
         +(allDone ? '<span class="badge b-green">'+ic('check-circle-2')+'Tous les objectifs validés !</span>' : '<span class="badge b-blue">'+ic('clock')+'En cours ('+goals.filter(function(g){return g.cur>=g.max;}).length+'/5)</span>')
       +'</div>'
       +goals.map(function(g){
@@ -3951,9 +5334,9 @@ render(u){ const w=Wallet.get(u.id); const hide=SafeStorage.getItem('me_hide')==
             +'<div class="s" style="font-size:12px;color:var(--gray);margin:2px 0 6px">'+g.s+'</div>'
             +'<div class="progress" style="height:7px"><i style="width:'+pct+'%;background:'+(done?'var(--green)':'var(--blue)')+'"></i></div>'
           +'</div>'
-          +'<div style="text-align:right;flex:none;margin-left:10px">'
+          +'<div class="ch-meta-col">'
             +'<div style="font-family:Manrope;font-weight:800;font-size:13px;white-space:nowrap">'+fmt(g.cur)+' / '+fmt(g.max)+' <small style="font-size:11px;color:var(--muted)">'+g.unit+'</small></div>'
-            +(done ? '' : '<button class="btn btn-outline btn-xs" style="margin-top:4px" onclick="'+g.act+'">'+g.btn+' '+ic('chevron-right')+'</button>')
+            +(done ? '' : '<button class="btn btn-outline btn-xs" onclick="'+g.act+'">'+g.btn+' '+ic('chevron-right')+'</button>')
           +'</div>'
         +'</div>';
       }).join('')
@@ -3986,49 +5369,30 @@ render(u){
   const nextGrade = gradeInfo.next;
   const recur = Referral.recurringRewardInfo(u.id);
 
-  return '<div class="card" style="background:linear-gradient(135deg,#064E3B 0%,#047857 55%,#10B981 100%);color:#fff;border:none;position:relative;overflow:hidden;border-radius:22px;padding:26px 22px">'
-    +'<div style="position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 70%);top:-80px;right:-50px;pointer-events:none"></div>'
-    +'<div style="position:relative;z-index:2">'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">'
-        +'<div>'
-          +'<span class="badge" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);margin-bottom:8px">'+ic('users')+'Programme Partenaire Mineurs</span>'
-          +'<h2 style="font-size:clamp(20px,4vw,28px);margin:0;font-weight:800;letter-spacing:-.5px">Team de Mineurs & Parrainage Pro</h2>'
+  return '<div class="rf-hero-card">'
+    +'<div class="rf-hero-badge">'+ic('users')+'Programme Partenaire Mineurs</div>'
+    +'<h2 class="rf-hero-title">Team de Mineurs & Parrainage Pro</h2>'
+    +'<p class="rf-hero-desc">Gagne <b>300 F</b> par inscription et <b>300 F / 2 jours</b> par filleul débloqué (3 000 F).</p>'
+    +'<div class="rf-grade-showcase">'
+      +'<div class="rf-grade-main">'
+        +'<div class="rf-grade-left">'
+          +'<div class="rf-grade-avatar '+curGrade.badgeCls+'">'+ic(curGrade.icon)+'</div>'
+          +'<div class="rf-grade-info">'
+            +'<div class="lab">Grade actuel</div>'
+            +'<div class="rf-grade-name">Grade '+esc(curGrade.name)+'</div>'
+            +'<div class="rf-grade-meta"><b>'+fmt(teamCount)+'</b> filleul'+(teamCount>1?'s':'')+' · '+esc(curGrade.rateText)+'</div>'
+          +'</div>'
         +'</div>'
-        +'<span class="miner-grade-badge '+curGrade.badgeCls+'" style="font-size:14px;padding:6px 14px">'+ic(curGrade.icon)+'Grade : '+curGrade.name+'</span>'
+        +'<span class="rf-grade-perk">'+ic('award')+esc(curGrade.bonus)+'</span>'
       +'</div>'
-      +'<p style="font-size:14px;color:rgba(255,255,255,.92);margin:10px 0 16px;max-width:580px;line-height:1.5">'
-        +'Gagne <b>300 F CFA unique</b> à chaque inscription de filleul, et <b>300 F CFA TOUS LES 2 JOURS</b> pour chaque filleul ayant débloqué son compte avec 3 000 F !'
-      +'</p>'
-      +'<div class="rf-gp-head" style="color:rgba(255,255,255,.95)">'
-        +'<span>Progression de Grade : <b>'+curGrade.name+'</b> ('+teamCount+' filleul'+(teamCount>1?'s':'')+')</span>'
+      +'<div class="rf-gp-head">'
+        +'<span>Progression</span>'
         +'<span>'+(nextGrade ? 'Objectif '+nextGrade.name+' : '+teamCount+'/'+nextGrade.min : 'Grade Maximal atteint !')+'</span>'
       +'</div>'
-      +'<div class="rf-gp-bar" style="background:rgba(0,0,0,.25);height:8px;margin-top:6px">'
-        +'<div class="rf-gp-fill" style="width:'+gradeInfo.pct+'%;background:#fff"></div>'
-      +'</div>'
-      +(nextGrade ? '<div style="font-size:11.5px;color:rgba(255,255,255,.8);margin-top:6px">'+ic('sparkles')+' Plus que '+gradeInfo.needed+' filleul(s) pour débloquer le <b>Grade '+nextGrade.name+'</b> ('+nextGrade.bonus+').</div>' : '')
-    +'</div>'
-  +'</div>'
-
-  /* --- Carte Rente Récurrente (300 F tous les 2 jours) --- */
-  +'<div class="rf-recur-card" style="margin-top:16px">'
-    +'<div class="rf-recur-head">'
-      +'<div class="rf-recur-title">'+ic('coins')+'Rente Récurrente d’Équipe (300 F / 2 jours)</div>'
-      +'<span class="badge b-green">'+ic('shield-check')+'Dividendes automatiques</span>'
-    +'</div>'
-    +'<div class="rf-recur-grid">'
-      +'<div class="rf-recur-tile"><small>Filleuls avec déblocage (3000 F)</small><b class="v-green">'+fmt(recur.unlockedCount)+' <span style="font-size:13px;font-weight:600">membres</span></b></div>'
-      +'<div class="rf-recur-tile"><small>Rente générée par cycle (48h)</small><b>'+fmt(recur.ratePer2Days)+' <span style="font-size:13px;font-weight:600">F CFA / 2 j</span></b></div>'
-      +'<div class="rf-recur-tile"><small>Rente prête à réclamer</small><b style="color:var(--green)">'+fmt(recur.claimable)+' <span style="font-size:13px;font-weight:600">F CFA</span></b></div>'
-    +'</div>'
-    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">'
-      +'<div style="font-size:12.5px;color:var(--gray)">'
-        +(recur.unlockedCount > 0 ? (recur.claimable > 0 ? '✨ Des dividendes sont disponibles ! Clique pour les créditer sur ton portefeuille.' : '⏳ Prochain versement automatique disponible dans environ <b>'+recur.hoursRemaining+' h</b>.') : '💡 Invite tes filleuls à débloquer leur compte pour activer ta rente perpétuelle.')
-      +'</div>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
-        +(recur.claimable > 0 ? '<button class="btn btn-primary" onclick="claimTeamDividends()">'+ic('gift')+'Réclamer mes gains (+'+fmt(recur.claimable)+' F CFA)</button>' : '<button class="btn btn-outline btn-sm" disabled>'+ic('clock')+'Rente à jour ('+fmt(recur.ratePer2Days)+' F / 2 j)</button>')
-        +'<button class="btn btn-ghost btn-sm" onclick="demoTestReferralModal()" title="Outils de test rapide">'+ic('sliders-horizontal')+'Simulateur Test</button>'
-      +'</div>'
+      +'<div class="rf-gp-bar"><div class="rf-gp-fill" style="width:'+gradeInfo.pct+'%"></div></div>'
+      +(nextGrade
+        ? '<div class="rf-grade-next-tip">'+ic('sparkles')+'Plus que <b>'+gradeInfo.needed+' filleul'+(gradeInfo.needed>1?'s':'')+'</b> pour le Grade '+nextGrade.name+'.</div>'
+        : '<div class="rf-grade-next-tip">'+ic('crown')+'Grade maximal Clicash débloqué.</div>')
     +'</div>'
   +'</div>'
 
@@ -4047,42 +5411,19 @@ render(u){
     +'</div>'
   +'</div>'
 
-  /* --- Simulateur / Calculateur interactif de revenus --- */
-  +'<div class="card rf-calc-box">'
-    +'<h4 class="rf-h4">'+ic('calculator')+'Calculateur de gains de Team</h4>'
-    +'<p style="font-size:12.5px;color:var(--gray);margin:4px 0 12px">Simule ce que ton équipe de mineurs peut te rapporter immédiatement et chaque mois.</p>'
-    +'<div class="rf-calc-grid">'
-      +'<div>'
-        +'<div class="field" style="margin-bottom:12px">'
-          +'<label>Nombre de filleuls simples (inscriptions)</label>'
-          +'<input class="input" type="number" id="calc-simple" value="10" min="0" max="1000" oninput="runTeamCalc()">'
-        +'</div>'
-        +'<div class="field">'
-          +'<label>Nombre de filleuls avec compte débloqué (3000 F)</label>'
-          +'<input class="input" type="number" id="calc-unlocked" value="4" min="0" max="500" oninput="runTeamCalc()">'
-        +'</div>'
-      +'</div>'
-      +'<div class="rf-calc-res" id="calc-result-box">'
-        +'<div style="display:flex;justify-content:space-between"><span>Bonus immédiat (300 F / simple) :</span><b id="res-bonus-once" style="color:var(--navy)">3 000 FCFA</b></div>'
-        +'<div style="display:flex;justify-content:space-between"><span>Rente par semaine (300 F / 2 j) :</span><b id="res-weekly" style="color:var(--green)">4 200 FCFA / sem</b></div>'
-        +'<div style="display:flex;justify-content:space-between"><span>Rente mensuelle passive :</span><b id="res-monthly" style="color:var(--green);font-size:16px">18 000 FCFA / mois</b></div>'
-        +'<div style="display:flex;justify-content:space-between;border-top:1px solid var(--bd);padding-top:8px;margin-top:4px"><span>Grade atteint :</span><b id="res-grade-name" style="color:#F59E0B">Mineur d’Argent (+10%)</b></div>'
-      +'</div>'
-    +'</div>'
-  +'</div>'
-
-  /* --- Tableau des 6 Niveaux / Grades de Mineurs --- */
+  /* --- Tableau des 6 Niveaux / Grades de Mineurs (1 seul cadre, 2 colonnes) --- */
   +'<div class="sec-head"><h2>'+ic('award')+'Les 6 Grades de Mineurs & Avantages</h2></div>'
-  +'<div class="rf-grades-grid">'
-    +MINER_GRADES.map(g => '<div class="rf-grade-card '+(curGrade.id===g.id?'active':'')+'">'
-      +'<div class="rf-grade-card-head">'
-        +'<span style="display:flex;align-items:center;gap:6px;color:'+g.color+'">'+ic(g.icon)+g.name+'</span>'
-        +(curGrade.id===g.id ? '<span class="badge b-green" style="font-size:10px">Ton Grade</span>' : '')
-      +'</div>'
-      +'<small>Condition : '+g.min+(g.max < 1e8 ? ' à '+g.max : '+')+' filleuls</small>'
-      +'<b>'+g.bonus+'</b>'
-      +'<span class="bonus-tag">'+g.rateText+'</span>'
-    +'</div>').join('')
+  +'<div class="card rf-grades-box">'
+    +'<div class="rf-grades-2col">'
+      +MINER_GRADES.map(g => '<div class="rf-grade-row'+(curGrade.id===g.id?' active':'')+'">'
+        +'<div class="rf-grade-row-ico" style="background:'+g.color+'1F;color:'+g.color+';border:1px solid '+g.color+'33">'+ic(g.icon)+'</div>'
+        +'<div class="rf-grade-row-main">'
+          +'<div class="rf-grade-row-top"><b>'+esc(g.name)+'</b>'+(curGrade.id===g.id ? '<span class="badge b-green" style="font-size:10px;padding:2px 7px">Actuel</span>' : '')+'</div>'
+          +'<small>'+g.min+(g.max < 1e8 ? '–'+g.max : '+')+' filleuls · '+esc(g.bonus)+'</small>'
+        +'</div>'
+        +'<span class="rf-grade-rate">'+esc(g.rateText)+'</span>'
+      +'</div>').join('')
+    +'</div>'
   +'</div>'
 
   /* --- Historique des récompenses de parrainage perçues --- */
@@ -4092,15 +5433,36 @@ render(u){
     +'<div class="stat-tile"><div class="l">'+ic('coins')+'Rente en cours</div><div class="v" style="color:var(--blue)">'+fmt(recur.ratePer2Days)+'</div><div class="h">FCFA tous les 2 jours</div></div>'
     +'<div class="stat-tile"><div class="l">'+ic('users')+'Filleuls Débloqués</div><div class="v" style="color:#9333EA">'+fmt(recur.unlockedCount)+'</div><div class="h">sur '+teamCount+' filleuls</div></div>'
   +'</div>'
+  +(recur.claimable > 0 ? '<div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tint2);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;flex-wrap:wrap"><span style="font-size:13px;color:var(--green);font-weight:700">'+ic('sparkles')+' Dividendes prêts : +'+fmt(recur.claimable)+' F CFA</span><button class="btn btn-primary btn-sm" onclick="claimTeamDividends()">'+ic('gift')+'Réclamer mes gains</button></div>' : '')
   +'<div class="card" style="margin-top:14px">'+(rewTxs.length?'<div class="list">'+rewTxs.map(txRow).join('')+'</div>':emptyState('gift','Aucune récompense pour le moment','Partage ton lien personnel. Tu recevras 300 F CFA immédiatement à chaque inscription et 300 F tous les 2 jours dès qu\u2019un filleul débloque son compte.'))+'</div>'
 
   /* --- Étapes de validation du compte --- */
-  +'<div class="sec-head"><h2>'+ic('list-checks')+'Étapes de validation du compte</h2></div>'
-  +'<div class="card">'+steps.map(s=>'<div class="ch-row"><div class="ch-ico'+(s.ok?' done':'')+'">'+ic(s.ok?'check':'circle-dot')+'</div><div class="ch-main"><div class="t">'+s.t+'</div></div>'+(s.ok?'<span class="badge b-green">Validé</span>':'<span class="badge b-gray">À faire</span>')+'</div>').join('')+'</div>';
+  +(function(){
+    const doneCount = steps.filter(s=>s.ok).length;
+    const pct = Math.round((doneCount / steps.length) * 100);
+    return '<div class="sec-head"><h2>'+ic('list-checks')+'Étapes de validation du compte</h2></div>'
+    +'<div class="card rf-steps-card">'
+      +'<div class="rf-steps-top">'
+        +'<div class="rf-steps-title">'+ic('shield-check')+'Progression du profil</div>'
+        +'<span class="badge '+(doneCount===steps.length?'b-green':'b-blue')+'">'+doneCount+' / '+steps.length+' validées</span>'
+      +'</div>'
+      +'<div class="rf-steps-prog"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="rf-step-list">'
+        +steps.map(s=>'<div class="rf-step-row'+(s.ok?' done':'')+'">'
+          +'<div class="rf-step-ico">'+ic(s.ok?'check':(s.ico||'circle-dot'))+'</div>'
+          +'<div class="rf-step-label">'+esc(s.t)+'</div>'
+          +'<div class="rf-step-act">'
+            +(s.ok
+              ? '<span class="badge b-green">'+ic('check')+'Validé</span>'
+              : '<button class="btn btn-outline btn-xs" onclick="'+s.act+'">'+esc(s.btn||'Compléter')+' '+ic('chevron-right')+'</button>')
+          +'</div>'
+        +'</div>').join('')
+      +'</div>'
+    +'</div>';
+  })();
 },
 mount(u){
   mountReferralSection(u);
-  runTeamCalc();
 }
 };
 
@@ -4151,7 +5513,7 @@ function demoTestReferralModal(){
     title: 'Simulateur & Test Rapide Team',
     body: '<p style="font-size:13.5px;color:var(--gray)">Cet outil vous permet de tester en direct le système de parrainage : ajouter un filleul factice (+300 F CFA) ou débloquer un filleul (3 000 F) pour tester la rente récurrente.</p>'
       +'<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">'
-        +'<button class="btn btn-outline btn-block" onclick="demoAddMockReferee()">'+ic('user-plus')+'Simuler une nouvelle inscription (+300 F CFA)</button>'
+        +'<button class="btn btn-outline btn-block" onclick="demoAddMockReferee()">'+ic('users')+'Simuler une nouvelle inscription (+300 F CFA)</button>'
         +'<button class="btn btn-primary btn-block" onclick="demoUnlockRefereeAction()">'+ic('unlock')+'Simuler un déblocage de compte filleul (3000 F)</button>'
       +'</div>',
     actions: '<button class="btn btn-outline" onclick="closeModal()">Fermer</button>'
