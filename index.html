@@ -1250,19 +1250,73 @@ html[data-theme="dark"] .live-stream-txt,html[data-theme="dark"] .live-stream-tx
 .rf-btn-cp{background:var(--navy)}
 
 /* ---------- Les 6 Grades (Un seul cadre, 2 colonnes) ---------- */
-.rf-grades-box{padding:16px;border-radius:20px}
-.rf-grades-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.rf-grade-row{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:14px;background:var(--tint);border:1px solid var(--line2);transition:border-color .15s}
-.rf-grade-row.active{background:var(--green-bg);border-color:var(--green)}
-.rf-grade-row-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
-.rf-grade-row-ico svg{width:18px;height:18px}
-.rf-grade-row-main{flex:1;min-width:0}
-.rf-grade-row-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.rf-grade-row-top b{font-size:13.5px;font-weight:800;color:var(--navy)}
-.rf-grade-row-main small{display:block;font-size:11.5px;color:var(--gray);margin-top:2px}
-.rf-grade-rate{font-size:11px;font-weight:800;color:var(--green);background:var(--green-bg);padding:4px 9px;border-radius:999px;white-space:nowrap;flex:none;border:1px solid rgba(22,163,74,.2)}
-.rf-grade-row.active .rf-grade-rate{background:var(--green);color:#fff;border-color:transparent}
-@media(max-width:620px){.rf-grades-2col{grid-template-columns:1fr}}
+/* ---- Grille 6 Grades Partenaire Mineur ---- */
+.rf-grades-box{padding:18px;border-radius:22px}
+.rf-grades-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:680px){.rf-grades-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.rf-grades-grid{grid-template-columns:1fr}}
+
+/* Carte grade individuelle */
+.rf-grade-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px 12px;border-radius:16px;background:var(--tint);border:2px solid var(--line2);transition:border-color .18s,box-shadow .18s,transform .18s;text-align:center;position:relative;overflow:hidden}
+.rf-grade-card::before{content:'';position:absolute;inset:0;border-radius:14px;opacity:0;transition:opacity .18s}
+.rf-grade-card.active{transform:translateY(-2px)}
+.rf-grade-card:not(.active):hover{transform:translateY(-1px)}
+
+/* Médaille icône centrale */
+.rf-grade-medal{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.rf-grade-medal svg{width:26px;height:26px;color:#fff;position:relative;z-index:1}
+
+/* Couleurs par grade */
+.rf-grade-card.g-bronze{border-color:#C9770066}
+.rf-grade-card.g-bronze.active{border-color:#C97700;box-shadow:0 0 0 3px rgba(201,119,0,.18),0 8px 24px rgba(201,119,0,.22)}
+.rf-grade-medal.g-bronze{background:linear-gradient(145deg,#E5991C,#8B4513);box-shadow:0 4px 16px rgba(201,119,0,.5)}
+
+.rf-grade-card.g-fer{border-color:#607D9A66}
+.rf-grade-card.g-fer.active{border-color:#607D9A;box-shadow:0 0 0 3px rgba(96,125,154,.18),0 8px 24px rgba(96,125,154,.22)}
+.rf-grade-medal.g-fer{background:linear-gradient(145deg,#8098B5,#334155);box-shadow:0 4px 16px rgba(96,125,154,.5)}
+
+.rf-grade-card.g-argent{border-color:#94A3B866}
+.rf-grade-card.g-argent.active{border-color:#94A3B8;box-shadow:0 0 0 3px rgba(148,163,184,.18),0 8px 24px rgba(148,163,184,.22)}
+.rf-grade-medal.g-argent{background:linear-gradient(145deg,#C0CEDD,#64748B);box-shadow:0 4px 16px rgba(148,163,184,.55)}
+
+.rf-grade-card.g-or{border-color:#F59E0B99}
+.rf-grade-card.g-or.active{border-color:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.2),0 8px 28px rgba(245,158,11,.35)}
+.rf-grade-medal.g-or{background:linear-gradient(145deg,#FFD700,#D97706);box-shadow:0 4px 20px rgba(245,158,11,.65)}
+
+.rf-grade-card.g-platine{border-color:#06B6D499}
+.rf-grade-card.g-platine.active{border-color:#06B6D4;box-shadow:0 0 0 3px rgba(6,182,212,.18),0 8px 28px rgba(6,182,212,.35)}
+.rf-grade-medal.g-platine{background:linear-gradient(145deg,#38BDF8,#0E7490);box-shadow:0 4px 20px rgba(6,182,212,.55)}
+
+.rf-grade-card.g-diamant{border-color:#8B5CF699}
+.rf-grade-card.g-diamant.active{border-color:#8B5CF6;box-shadow:0 0 0 4px rgba(139,92,246,.22),0 8px 32px rgba(139,92,246,.45)}
+.rf-grade-medal.g-diamant{background:linear-gradient(145deg,#C084FC,#6D28D9);box-shadow:0 4px 24px rgba(139,92,246,.7)}
+.rf-grade-card.g-diamant.active .rf-grade-medal{animation:diamantPulse 2.4s ease-in-out infinite}
+@keyframes diamantPulse{0%,100%{box-shadow:0 4px 24px rgba(139,92,246,.7)}50%{box-shadow:0 4px 32px rgba(139,92,246,1),0 0 20px rgba(192,132,252,.5)}}
+
+/* Texte dans la carte */
+.rf-grade-card-name{font-size:13px;font-weight:800;color:var(--navy);line-height:1.2}
+html[data-theme="dark"] .rf-grade-card-name{color:#f0f0f0}
+.rf-grade-card-info{font-size:10.5px;color:var(--gray);line-height:1.3}
+.rf-grade-card-rate{display:inline-flex;align-items:center;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;margin-top:2px;white-space:nowrap}
+.rf-grade-card.active .rf-grade-card-rate{color:#fff}
+.g-bronze .rf-grade-card-rate{background:rgba(201,119,0,.14);color:#C97700;border:1px solid rgba(201,119,0,.3)}
+.g-bronze.active .rf-grade-card-rate{background:#C97700}
+.g-fer .rf-grade-card-rate{background:rgba(96,125,154,.14);color:#607D9A;border:1px solid rgba(96,125,154,.3)}
+.g-fer.active .rf-grade-card-rate{background:#607D9A}
+.g-argent .rf-grade-card-rate{background:rgba(148,163,184,.14);color:#64748B;border:1px solid rgba(148,163,184,.3)}
+.g-argent.active .rf-grade-card-rate{background:#64748B}
+.g-or .rf-grade-card-rate{background:rgba(245,158,11,.14);color:#D97706;border:1px solid rgba(245,158,11,.3)}
+.g-or.active .rf-grade-card-rate{background:#D97706}
+.g-platine .rf-grade-card-rate{background:rgba(6,182,212,.14);color:#0E7490;border:1px solid rgba(6,182,212,.3)}
+.g-platine.active .rf-grade-card-rate{background:#06B6D4}
+.g-diamant .rf-grade-card-rate{background:rgba(139,92,246,.14);color:#7C3AED;border:1px solid rgba(139,92,246,.3)}
+.g-diamant.active .rf-grade-card-rate{background:#7C3AED}
+
+/* Badge Actuel */
+.rf-grade-active-badge{position:absolute;top:7px;right:7px;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;background:#16A34A;color:#fff;text-transform:uppercase;letter-spacing:.5px;line-height:1.4}
+
+/* compat ancien code -- on garde .rf-grades-2col caché */
+.rf-grades-2col{display:none}
 
 .rf-steps-card{padding:20px;border-radius:18px}
 .rf-steps-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
@@ -2376,12 +2430,35 @@ const Wallet={
     if(!w) Store.mutate(db=>{ w={userId, balance:0, pending:0, totalEarned:0, accountNo:'ME26-'+Math.floor(100000+Math.random()*900000), status:'actif', createdAt:new Date().toISOString()}; db.wallets.push(w); });
     return w; },
   txs(userId){ return Store.read().wallet_transactions.filter(t=>t.userId===userId); },
-  credit(userId,amount,opts){ opts=opts||{};
-    Store.mutate(db=>{ const w=db.wallets.find(x=>x.userId===userId);
-      const tx={id:uid(), userId, type:opts.type||'credit', label:opts.label||'Crédit', amount, status:opts.status||'confirmé', ref:'TX-'+genCode(7), gameId:opts.gameId||null, meta:opts.meta||{}, date:new Date().toISOString()};
+  credit(userId,amount,opts,label){
+    if(typeof opts==='string') opts={type:opts,label:label||'Crédit'};
+    else opts=opts||{};
+    const amt=Number(amount);
+    if(!Number.isFinite(amt)||amt<=0) return {ok:false,err:'Montant invalide.'};
+    Store.mutate(db=>{
+      let w=db.wallets.find(x=>x.userId===userId);
+      if(!w){ w={userId, balance:0, pending:0, totalEarned:0, accountNo:'ME26-'+Math.floor(100000+Math.random()*900000), status:'actif', createdAt:new Date().toISOString()}; db.wallets.push(w); }
+      const tx={id:uid(), userId, type:opts.type||'credit', label:opts.label||'Crédit', amount:amt, status:opts.status||'confirmé', ref:'TX-'+genCode(7), gameId:opts.gameId||null, meta:opts.meta||{}, date:new Date().toISOString()};
       db.wallet_transactions.unshift(tx);
-      if(tx.status==='confirmé'){ w.balance+=amount; w.totalEarned+=amount; }
-      else if(tx.status==='en attente'){ w.pending+=amount; } }); },
+      if(tx.status==='confirmé'){ w.balance+=amt; w.totalEarned+=amt; }
+      else if(tx.status==='en attente'){ w.pending+=amt; }
+    });
+    return {ok:true}; },
+  debit(userId,amount,opts,label){
+    if(typeof opts==='string') opts={type:opts,label:label||'Débit'};
+    else opts=opts||{};
+    const amt=Number(amount);
+    if(!Number.isFinite(amt)||amt<=0) return {ok:false,err:'Montant invalide.'};
+    let res={ok:false,err:'Solde insuffisant.'};
+    Store.mutate(db=>{
+      const w=db.wallets.find(x=>x.userId===userId);
+      if(!w||w.balance<amt){ res={ok:false,err:'Solde insuffisant : tu disposes de '+fmt(w?w.balance:0)+' CLI.'}; return; }
+      w.balance-=amt;
+      const tx={id:uid(), userId, type:opts.type||'achat', label:opts.label||'Débit', amount:amt, status:opts.status||'confirmé', ref:'TX-'+genCode(7), gameId:opts.gameId||null, meta:opts.meta||{}, date:new Date().toISOString()};
+      db.wallet_transactions.unshift(tx);
+      res={ok:true,tx,balance:w.balance};
+    });
+    return res; },
   todayGameEarned(userId,gameId){
     return Store.read().wallet_transactions
       .filter(t=>t.userId===userId&&(t.type==='jeu'||t.type==='conversion')&&(gameId?t.gameId===gameId:true)&&t.status==='confirmé'&&isToday(t.date))
@@ -3958,10 +4035,10 @@ function ckBuyVip(planId){
 function confirmBuyVip(planId){
   closeModal();
   const r=VIP.buy(planId);
-  if(!r.ok){ toast(r.err,'warn'); return; }
-  ckUpdate(true); ckRenderShop();
+  if(!r.ok){ toast(esc(r.err),'warn','alert-circle'); return; }
   if(typeof updateTopBalance==='function') updateTopBalance();
-  toast('👑 '+r.plan.name+' activé !','ok','crown');
+  if($('#ckPts')){ ckUpdate(true); ckRenderShop(); } else { render(); }
+  toast('👑 '+esc(r.plan.name)+' activé !','ok','crown');
 }
 
 function ckBuy(kind,id){
@@ -4378,7 +4455,8 @@ function wheelSpinAction(usePaid){
           +'<div style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#1E1302;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 10px 22px -6px rgba(245,158,11,.55)">'+ic('crown')+'</div>'
           +'<h3 style="margin:0 0 6px;font-size:21px;color:var(--navy)">'+esc(res.seg.label)+'</h3>'
           +'<p style="font-size:13px;color:var(--gray)">Ta récompense a été créditée immédiatement sur ton compte.</p></div>',
-        actions:'<button class="btn btn-gold btn-block" onclick="closeModal();render()">Collecter !</button>'
+        actions:'<button class="btn btn-gold btn-block" onclick="closeModal()">Collecter !</button>',
+        onClose:()=>render()
       });
     } else {
       if(stage){ stage.classList.add('lose-shake'); }
@@ -4390,7 +4468,8 @@ function wheelSpinAction(usePaid){
           +'<div style="width:62px;height:62px;border-radius:20px;background:#334155;color:#F8FAFC;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">'+ic('alert-circle')+'</div>'
           +'<h3 style="margin:0 0 6px;font-size:19px">Pas de chance sur ce tour</h3>'
           +'<p style="font-size:13px;color:var(--gray)">La roue peut vite basculer sur le Jackpot 1 500 F ou +25 000 Crypto !</p></div>',
-        actions:'<button class="btn btn-outline" onclick="closeModal();render()">Fermer</button><button class="btn btn-gold" onclick="closeModal();render();wheelSpinAction(Wheel.freeLeft(Auth.currentUser().id)<=0)">'+ic('repeat')+'Rejouer</button>'
+        actions:'<button class="btn btn-outline" onclick="closeModal()">Fermer</button><button class="btn btn-gold" onclick="closeModal();requestAnimationFrame(()=>{ const u=Auth.currentUser(); wheelSpinAction(!u||Wheel.freeLeft(u.id)<=0); })">'+ic('repeat')+'Rejouer</button>',
+        onClose:()=>render()
       });
     }
   },5050);
@@ -4491,6 +4570,7 @@ function wheelOpenChest(chestId){
     toast(r.err,'warn'); return;
   }
   if(typeof updateTopBalance==='function') updateTopBalance();
+  let chTimer=null;
   openModal({
     title:'Ouverture · '+esc(r.chest.name),
     body:'<div class="chest-anim-stage shaking" id="chestAnimStage">'
@@ -4499,9 +4579,10 @@ function wheelOpenChest(chestId){
       +'<div id="chestAnimStatus" style="margin-top:10px;font-weight:800;font-size:13.5px;color:var(--amber)">'+ic('sparkles')+' Déverrouillage du trésor...</div>'
       +'<div id="chestLootSlot"></div>'
     +'</div>',
-    actions:'<button class="btn btn-outline" id="chestCloseBtn" style="display:none" onclick="closeModal();render()">Fermer</button><button class="btn btn-gold" id="chestCollectBtn" style="display:none" onclick="closeModal();render()">'+ic('crown')+'Collecter !</button>'
+    actions:'<button class="btn btn-outline" id="chestCloseBtn" style="display:none" onclick="closeModal()">Fermer</button><button class="btn btn-gold" id="chestCollectBtn" style="display:none" onclick="closeModal()">'+ic('crown')+'Collecter !</button>',
+    onClose:()=>{ if(chTimer) clearTimeout(chTimer); render(); }
   });
-  setTimeout(()=>{
+  chTimer=setTimeout(()=>{
     const st=$('#chestAnimStage'); if(!st) return;
     st.classList.remove('shaking');
     st.classList.add('opened');
