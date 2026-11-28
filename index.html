@@ -1228,7 +1228,7 @@ html[data-theme="dark"] .live-stream-txt,html[data-theme="dark"] .live-stream-tx
 .rf-grade-showcase{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:16px;backdrop-filter:blur(6px)}
 .rf-grade-main{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .rf-grade-left{display:flex;align-items:center;gap:13px;min-width:0}
-.rf-grade-avatar{width:48px;height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.45);box-shadow:0 6px 16px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.rf-grade-avatar{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
 .rf-grade-avatar svg{width:23px;height:23px}
 .rf-grade-info{min-width:0}
 .rf-grade-info .lab{font-size:11px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.6px}
@@ -1644,6 +1644,12 @@ html[data-theme="dark"] .scroll-list::-webkit-scrollbar-thumb:hover{
 }
 .wallet-tx-scroll{
   max-height:380px;
+}
+.rf-filleuls-scroll{
+  max-height:360px;
+}
+.rf-rewards-scroll{
+  max-height:340px;
 }
 .home-quick button.card{font-family:inherit;color:inherit;width:100%;border:1px solid var(--line2);background:var(--surface);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 10px;border-radius:var(--r);transition:transform .2s,box-shadow .2s,border-color .2s}
 .home-quick button.card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--sh-lg)}
@@ -4715,7 +4721,7 @@ function referralSectionHTML(u,o){ o=o||{}; const r=Referral.get(u.id); const li
     +(st.total?'<div class="chips" id="rfChips" style="margin-bottom:6px"><button class="chip active" data-f="all" onclick="rfSetFilter(\'all\')">Tous ('+st.total+')</button>'
       +'<button class="chip" data-f="active" onclick="rfSetFilter(\'active\')">Actifs ('+st.active+')</button>'
       +'<button class="chip" data-f="inactive" onclick="rfSetFilter(\'inactive\')">Inactifs ('+st.inactive+')</button></div>':'')
-    +'<div class="rf-listbody" id="rfList">'+(st.total?st.list.map(rfRowHTML).join(''):emptyState('users','Aucun filleul pour le moment','Partage ton lien ou ton QR code : tes filleuls appara\u00EEtront ici d\u00E8s leur inscription.'))+'</div></div>'
+    +'<div class="rf-listbody scroll-list rf-filleuls-scroll" id="rfList">'+(st.total?st.list.map(rfRowHTML).join(''):emptyState('users','Aucun filleul pour le moment','Partage ton lien ou ton QR code : tes filleuls appara\u00EEtront ici d\u00E8s leur inscription.'))+'</div></div>'
   +'</section>'; }
 
 function mountReferralSection(u){ const st=Referral.stats(u.id); const reduce=rfReduce();
@@ -5373,8 +5379,7 @@ render(u){ const w=Wallet.get(u.id); const hide=SafeStorage.getItem('me_hide')==
   +'<div><div class="lab">Membre depuis</div><div class="val">'+fmtDate(w.createdAt)+'</div></div></div></div>'
   +'<div class="wl-actions">'
   +'<button class="btn btn-primary btn-sm" onclick="go(\'withdraw\')">'+ic('landmark')+'Dépôt / Retrait</button>'
-  +'<button class="btn btn-ghost btn-sm wl-btn-hide" onclick="toggleHide()">'+ic(hide?'eye':'eye-off')+'<span>'+(hide?'Afficher':'Masquer')+'</span></button></div>'
-  +'<div class="info-strip" style="margin-top:6px">'+ic('info')+'<span>Cette carte est une <b>carte virtuelle interne</b> au portefeuille Clicash. Ce n\u2019est pas une carte bancaire.</span></div></div>'
+  +'<button class="btn btn-ghost btn-sm wl-btn-hide" onclick="toggleHide()">'+ic(hide?'eye':'eye-off')+'<span>'+(hide?'Afficher':'Masquer')+'</span></button></div></div>'
   +'<div><div class="grid-4 cols-2">'
   +'<div class="stat-tile"><div class="l">'+ic('check-circle-2')+'Disponibles</div><div class="v">'+mask(w.balance)+'</div><div class="h">Cli confirmés</div></div>'
   +'<div class="stat-tile"><div class="l">'+ic('clock')+'En attente</div><div class="v" style="color:var(--amber)">'+mask(w.pending)+'</div><div class="h">en cours de validation</div></div>'
@@ -5457,7 +5462,7 @@ render(u){
     +'<div class="rf-grade-showcase">'
       +'<div class="rf-grade-main">'
         +'<div class="rf-grade-left">'
-          +'<div class="rf-grade-avatar '+curGrade.badgeCls+'">'+ic(curGrade.icon)+'</div>'
+          +'<div class="rf-grade-avatar rf-grade-medal g-'+curGrade.id+'">'+ic(curGrade.icon)+'</div>'
           +'<div class="rf-grade-info">'
             +'<div class="lab">Grade actuel</div>'
             +'<div class="rf-grade-name">Grade '+esc(curGrade.name)+'</div>'
@@ -5492,21 +5497,23 @@ render(u){
     +'</div>'
   +'</div>'
 
-  /* --- Tableau des 6 Niveaux / Grades de Mineurs (1 seul cadre, 2 colonnes) --- */
-  +'<div class="sec-head"><h2>'+ic('award')+'Les 6 Grades de Mineurs & Avantages</h2></div>'
+  /* --- Grille 6 Grades Partenaire Mineur — cartes médaille colorées --- */
+  +'<div class="sec-head"><h2>'+ic('award')+'Programme Partenaire Mineurs — 6 Grades</h2></div>'
   +'<div class="card rf-grades-box">'
-    +'<div class="rf-grades-2col">'
-      +MINER_GRADES.map(g => '<div class="rf-grade-row'+(curGrade.id===g.id?' active':'')+'">'
-        +'<div class="rf-grade-row-ico" style="background:'+g.color+'1F;color:'+g.color+';border:1px solid '+g.color+'33">'+ic(g.icon)+'</div>'
-        +'<div class="rf-grade-row-main">'
-          +'<div class="rf-grade-row-top"><b>'+esc(g.name)+'</b>'+(curGrade.id===g.id ? '<span class="badge b-green" style="font-size:10px;padding:2px 7px">Actuel</span>' : '')+'</div>'
-          +'<small>'+g.min+(g.max < 1e8 ? '–'+g.max : '+')+' filleuls · '+esc(g.bonus)+'</small>'
-        +'</div>'
-        +'<span class="rf-grade-rate">'+esc(g.rateText)+'</span>'
-      +'</div>').join('')
+    +'<div class="rf-grades-grid">'
+      +MINER_GRADES.map(function(g){
+        var isActive=curGrade.id===g.id;
+        var gcls='g-'+g.id;
+        return '<div class="rf-grade-card '+gcls+(isActive?' active':'')+'">'
+          +(isActive?'<span class="rf-grade-active-badge">Actuel</span>':'')
+          +'<div class="rf-grade-medal '+gcls+'">'+ic(g.icon)+'</div>'
+          +'<div class="rf-grade-card-name">'+esc(g.name)+'</div>'
+          +'<div class="rf-grade-card-info">'+g.min+(g.max<1e8?'–'+g.max:'+')+' filleuls</div>'
+          +'<span class="rf-grade-card-rate">'+esc(g.rateText)+'</span>'
+        +'</div>';
+      }).join('')
     +'</div>'
   +'</div>'
-
   /* --- Historique des récompenses de parrainage perçues --- */
   +'<div class="sec-head" style="margin-top:24px"><h2>'+ic('gift')+'Historique des récompenses perçues</h2></div>'
   +'<div class="grid-3">'
@@ -5515,7 +5522,7 @@ render(u){
     +'<div class="stat-tile"><div class="l">'+ic('users')+'Filleuls Débloqués</div><div class="v" style="color:#9333EA">'+fmt(recur.unlockedCount)+'</div><div class="h">sur '+teamCount+' filleuls</div></div>'
   +'</div>'
   +(recur.claimable > 0 ? '<div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tint2);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;flex-wrap:wrap"><span style="font-size:13px;color:var(--green);font-weight:700">'+ic('sparkles')+' Dividendes prêts : +'+fmt(recur.claimable)+' F CFA</span><button class="btn btn-primary btn-sm" onclick="claimTeamDividends()">'+ic('gift')+'Réclamer mes gains</button></div>' : '')
-  +'<div class="card" style="margin-top:14px">'+(rewTxs.length?'<div class="list">'+rewTxs.map(txRow).join('')+'</div>':emptyState('gift','Aucune récompense pour le moment','Partage ton lien personnel. Tu recevras 300 F CFA immédiatement à chaque inscription et 300 F tous les 2 jours dès qu\u2019un filleul débloque son compte.'))+'</div>'
+  +'<div class="card" style="margin-top:14px">'+(rewTxs.length?'<div class="list scroll-list rf-rewards-scroll">'+rewTxs.map(txRow).join('')+'</div>':emptyState('gift','Aucune récompense pour le moment','Partage ton lien personnel. Tu recevras 300 F CFA immédiatement à chaque inscription et 300 F tous les 2 jours dès qu\u2019un filleul débloque son compte.'))+'</div>'
 
   /* --- Étapes de validation du compte --- */
   +(function(){
